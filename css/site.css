@@ -141,6 +141,8 @@ main { display: block; }
 
 .profile-menu { position: absolute; top: calc(100% + 8px); left: 0; width: 380px; padding: 20px; display: none; flex-direction: column; gap: 8px; background: #fff; border-radius: var(--r-card); box-shadow: var(--shadow-pop); z-index: 80; }
 .profile-menu.show { display: flex; }
+.profile-menu .pm-div { border: 0; height: 1px; background: var(--border, #e2e8f0); margin: 4px 0; }
+.profile-menu .pm-note { font-size: 12px; line-height: 16px; color: var(--text-secondary); padding: 0 4px; }
 .profile-menu .t-category { color: var(--text-secondary); padding: 0 4px 4px; }
 .profile-opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; text-align: left; width: 100%; }
 .profile-opt:hover { background: var(--bg-section-tint); }
@@ -340,6 +342,7 @@ a.card { text-decoration: none; color: inherit; }
 .foot-col h2 { font-size: 16px; line-height: 20px; font-weight: 600; margin-bottom: 4px; }
 .foot-col a { text-decoration: none; opacity: .9; }
 .foot-col a:hover { text-decoration: underline; opacity: 1; }
+.foot-key { font-size: 14px; line-height: 20px; font-weight: 600; color: #fff; margin: 0 0 4px; max-width: 252px; }
 .foot-logo { width: 150px; height: 38px; margin-bottom: 4px; }
 .foot-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.9); font-size: 14px; line-height: 20px; }
 .foot-legal a { text-decoration: none; }

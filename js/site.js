@@ -110,8 +110,10 @@
       <div class="profile-switch">
         <button class="profile-pill" id="profileBtn" aria-haspopup="true" aria-expanded="false"></button>
         <div class="profile-menu" id="profileMenu" role="menu" aria-label="Select profile">
+          <p class="t-category">Select profile</p>
           <button class="profile-opt" role="menuitemradio" data-p="business"><span class="p-ico">${icon('building-2', 20)}</span><span class="txt"><b>Business</b><span>Grants, going digital, talent, licences</span></span>${icon('check', 20)}</button>
           <button class="profile-opt" role="menuitemradio" data-p="public"><span class="p-ico">${icon('users', 20)}</span><span class="txt"><b>Public</b><span>Learning AI, careers, scams, getting online</span></span>${icon('check', 20)}</button>
+          <hr class="pm-div"><p class="pm-note">This changes the links in this bar only. The main menu and search still show every page.</p>
         </div>
       </div>
       <span class="sub-divider" aria-hidden="true"></span>
@@ -145,7 +147,7 @@
     return `${help}
     <footer class="site-footer"><div class="wrap">
       <div class="foot-cols">
-        <div class="foot-col"><img class="foot-logo" src="assets/logo-white.svg" alt="IMDA"><a href="${TODO}">About IMDA</a><a href="${TODO}">Careers at IMDA</a><a href="${TODO}">News and events</a><a href="${TODO}">Research and statistics</a></div>
+        <div class="foot-col"><img class="foot-logo" src="assets/logo-white.svg" alt="IMDA"><p class="foot-key">Architects of Singapore's Digital Future</p><a href="${TODO}">About IMDA</a><a href="${TODO}">Careers at IMDA</a><a href="${TODO}">News and events</a><a href="${TODO}">Research and statistics</a></div>
         ${col('For businesses', [['Grants and funding', PAGES.grant], ['Go digital', PAGES.digital], ['Licences', PAGES.licences], ['Partner with IMDA', PAGES.partner]])}
         ${col('For the public', [['Learn AI', PAGES.learnai], ['Spot scams', PAGES.scams], ['Get connected', PAGES.connected], ['Tech careers', PAGES.careers]])}
         ${col('Get help', [['Ask CODI', PAGES.codi], ['Contact us', TODO], ['FAQs', PAGES.faq], ['Feedback', TODO]])}
