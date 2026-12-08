@@ -28,7 +28,7 @@
     { id: 'grants', label: 'Programmes and grants', cat: 'Programmes and grants', items: [
       ['hand-coins', 'Find a programme or grant', 'Support for companies, workers, students and the community.', PAGES.grant],
       ['graduation-cap', 'Scholarships and training', 'Scholarships, courses and career support for people of all ages.', PAGES.grant + '?type=people'],
-      ['handshake', 'Open calls for proposals', 'Calls for partners and projects, with closing dates.', PAGES.partner] ] },
+      ['handshake', 'Partner with IMDA', 'Open calls, trials and programmes for tech companies.', PAGES.partner] ] },
     { id: 'digital', label: 'Digital and AI', cat: 'Digital and AI', items: [
       ['sparkles', 'AI in Singapore', 'How AI is used, how it is kept safe, and how to get started.', PAGES.ai],
       ['cpu', 'Go digital and use AI', 'Ready-made solutions, plans for your industry and AI tools.', PAGES.digital],
@@ -38,11 +38,13 @@
     { id: 'licences', label: 'Licences and regulations', cat: 'Licences and regulations', items: [
       ['scroll-text', 'Apply for or renew a licence', 'Telecom, broadcasting, postal and more, in one place.', PAGES.licences],
       ['clapperboard', 'Check a film or game rating', 'See the age rating for a film, show or video game before you watch or play.', TODO],
-      ['badge-check', 'Get a trust mark or accreditation', 'Show customers you handle data and tech well.', PAGES.trust] ] },
+      ['badge-check', 'Get a trust mark or accreditation', 'Show customers you handle data and tech well.', PAGES.trust],
+      ['book-open', 'Read codes and regulations', 'The rules and standards for telecom, media and postal services.', PAGES.licences + '#rules'] ] },
     { id: 'learning', label: 'Learning and careers', cat: 'Learning and careers', items: [
       ['graduation-cap', 'Learn AI for work', 'Short courses, safe use and simple guides.', PAGES.learnai],
       ['rocket', 'Grow or switch into a tech career', 'Training, job support and career switch help.', PAGES.careers],
-      ['heart-handshake', 'Help a parent or friend go digital', 'Guides and support you can share with them.', PAGES.helpdigital] ] }
+      ['heart-handshake', 'Help a parent or friend go digital', 'Guides and support you can share with them.', PAGES.helpdigital],
+      ['briefcase', 'Hire and train tech talent', 'Courses for your team and support to hire tech roles.', PAGES.talent] ] }
   ];
 
   const SUBNAV = {
@@ -144,8 +146,8 @@
     <footer class="site-footer"><div class="wrap">
       <div class="foot-cols">
         <div class="foot-col"><img class="foot-logo" src="assets/logo-white.svg" alt="IMDA"><a href="${TODO}">About IMDA</a><a href="${TODO}">Careers at IMDA</a><a href="${TODO}">News and events</a><a href="${TODO}">Research and statistics</a></div>
-        ${col('For businesses', [['Grants and funding', PAGES.grant], ['Go digital and AI', PAGES.ai], ['Licences and regulations', TODO], ['Open calls', TODO]])}
-        ${col('For the public', [['Learn AI and new skills', PAGES.learnai], ['Stay safe online', PAGES.aisafe], ['Get connected', TODO], ['Scholarships and careers', TODO]])}
+        ${col('For businesses', [['Grants and funding', PAGES.grant], ['Go digital', PAGES.digital], ['Licences', PAGES.licences], ['Partner with IMDA', PAGES.partner]])}
+        ${col('For the public', [['Learn AI', PAGES.learnai], ['Spot scams', PAGES.scams], ['Get connected', PAGES.connected], ['Tech careers', PAGES.careers]])}
         ${col('Get help', [['Ask CODI', PAGES.codi], ['Contact us', TODO], ['FAQs', PAGES.faq], ['Feedback', TODO]])}
       </div>
       <div class="foot-legal"><a href="${TODO}">Report vulnerability</a><a href="${TODO}">Privacy statement</a><a href="${TODO}">Terms of use</a><a href="${TODO}">Sitemap</a><span class="updated">Last updated 4 December 2026</span></div>

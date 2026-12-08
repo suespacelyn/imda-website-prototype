@@ -30,7 +30,7 @@
      INTEGRATION: the CMS renders every grant card with these attributes, space-separated:
        data-needs    digital ai train connect media
        data-size     startup sme mnc people
-       data-support  grant programme solution subsidy cert idp
+       data-support  grant programme solution subsidy cert idp scholarship
        data-industry all, or industry slugs such as telecommunications ict
        data-open     yes | no      data-order  default sort position
      PROTOTYPE ONLY: the tags on the four sample cards are illustrative. Search and filtering run in the
@@ -39,7 +39,7 @@
   if (finder) {
     const SIZE = { startup: 'start-ups', sme: 'SMEs', mnc: 'multinational corporations', people: 'individuals' };
     const SIZE_CHIP = { startup: 'Start-up', sme: 'SME', mnc: 'Multinational corporation', people: 'Individuals' };
-    const SUPPORT = { grant: 'Grant', programme: 'Programme', solution: 'Digital solution', subsidy: 'Subsidy', cert: 'Certification', idp: 'Industry Digital Plan' };
+    const SUPPORT = { grant: 'Grant', programme: 'Programme', solution: 'Digital solution', subsidy: 'Subsidy', cert: 'Certification', idp: 'Industry Digital Plan', scholarship: 'Scholarship' };
     const NEED = { digital: 'Go digital', ai: 'Use AI', train: 'Learn new skills', connect: 'Better connectivity', media: 'Media and content' };
     const cards = $$('.result[data-needs]', finder);
     const grid = $('#grantGrid'), q = $('#finderQ');
@@ -192,18 +192,18 @@
   if (chat) {
     const TASKS = {
       business: [
-        ['Find a grant or funding', 'IMDA grants and programmes are on one page, and you can see what is open now. Pre-approved AI solutions are funded through the EDGE Grant from Enterprise Singapore.', 'Go to Grants and funding', 'find-a-grant.html'],
+        ['Find grants and funding', 'IMDA grants and programmes are on one page, and you can see what is open now. Pre-approved AI solutions are funded through the EDGE Grant from Enterprise Singapore.', 'Go to Grants and funding', 'find-a-grant.html'],
         ['Go digital and use AI', 'Start with AI in Singapore. It links to ready-made solutions, plans for your industry and AI tools for business.', 'Go to AI in Singapore', 'ai.html'],
-        ['Train and hire tech talent', 'There are courses for your team and support to hire tech roles, such as the Company-Led Training Programme.', 'See grants and programmes', 'find-a-grant.html'],
-        ['Apply for or renew a licence', 'Telecom, broadcasting, postal and other licences are applied for and renewed through one portal.', 'See licences', '#todo'],
-        ['Partner with IMDA', 'Open calls for proposals are listed with their closing dates.', 'See open calls', '#todo'],
-        ['Get a trust mark or accreditation', 'Trust marks show customers you handle data and tech well.', 'See trust marks', '#todo']
+        ['Hire and train tech talent', 'There are courses for your team and support to hire tech roles, such as the Company-Led Training Programme.', 'See Hire and train talent', 'hire-and-train-talent.html'],
+        ['Apply for or renew a licence', 'Telecom, broadcasting, postal and other licences are applied for and renewed through one portal.', 'See licences', 'licences.html'],
+        ['Partner with IMDA', 'Open calls for proposals are listed with their closing dates.', 'See Partner with IMDA', 'partner-with-imda.html'],
+        ['Get a trust mark or accreditation', 'Trust marks show customers you handle data and tech well.', 'See trust marks', 'trust-marks.html']
       ],
       everyone: [
         ['Learn AI for work', 'Find a short AI course that fits your time and job, and learn how to use AI tools safely.', 'Go to Learn AI', 'learn-ai.html'],
-        ['Spot and stop scams', 'Simple checks for messages, chatbots and AI-made content, with what to do if something feels wrong.', 'Go to Use AI safely', 'use-ai-safely.html'],
-        ['Grow or switch into a tech career', 'Training, job support and career switch help for people moving into tech.', 'See tech careers', '#todo'],
-        ['Help a parent or friend go digital', 'Guides and support you can share with them.', 'See guides', '#todo']
+        ['Spot and stop scams', 'Simple checks for messages, chatbots and AI-made content, with what to do if something feels wrong.', 'Go to Spot scams', 'spot-scams.html'],
+        ['Grow or switch into a tech career', 'Training, job support and career switch help for people moving into tech.', 'Go to Tech careers', 'tech-careers.html'],
+        ['Help a parent or friend go digital', 'Guides and support you can share with them.', 'Go to Help someone go digital', 'help-someone-go-digital.html']
       ]
     };
     const scrollEnd = () => chat.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
