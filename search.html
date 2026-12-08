@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results | IMDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css?v=35"><link rel="stylesheet" href="css/site.css?v=35"><link rel="stylesheet" href="css/pages.css?v=35">
+<!-- PROTOTYPE ONLY: handover panel, remove in production -->
+<link rel="stylesheet" href="css/handover.css?v=35">
+</head>
+<body data-sub="">
+<div id="shell-top"></div>
+<main id="main" class="page-main">
+  <div class="wrap" id="searchPage">
+    <h1 class="t-section">Search results</h1>
+    <form class="search-field" action="search.html" role="search" data-search><label class="sr-only" for="srQ">Search IMDA</label>
+      <input id="srQ" name="q" placeholder='Try "AI course for working adults" or "grant for my shop"'><button aria-label="Search"><i data-icon="search"></i></button></form>
+
+    <!-- AI and courses (01.5) -->
+    <div class="stack gap-32" data-results="ai" hidden>
+      <p class="t-large c-secondary">Including results for artificial intelligence and AI skills.</p>
+      <div class="chips" data-chips="single" data-type-filter aria-label="Filter by type"><button class="chip" aria-pressed="true" data-type="all">All</button><button class="chip" aria-pressed="false" data-type="page">Pages</button><button class="chip" aria-pressed="false" data-type="programme">Programmes</button><button class="chip" aria-pressed="false" data-type="course">Courses</button><button class="chip" aria-pressed="false" data-type="guide">Guides</button></div>
+      <h2 class="t-subsection">Top match</h2>
+      <div class="grid grid-2">
+        <article class="card result" data-type="page"><span class="tile"><i data-icon="sparkles"></i></span><div class="badges"><span class="badge">Top match</span><span class="badge badge-outline">Topic page</span></div><h3 class="t-card">AI in Singapore</h3><p>What Singapore is doing with AI, what it means for you, and where to learn.</p><div class="facts"><span>Type: Topic page</span><span>Covers: using AI safely, courses and support</span></div><a class="btn btn-secondary" href="ai.html">See details</a></article>
+      </div>
+      <h2 class="t-subsection">More results</h2>
+      <div class="grid grid-2">
+        <article class="card result" data-type="page course"><span class="tile"><i data-icon="graduation-cap"></i></span><div class="badges"><span class="badge">Page</span><span class="badge badge-outline">Courses</span></div><h3 class="t-card">Learn AI</h3><p>Find a short AI course that fits your time and job.</p><div class="facts"><span>Type: Page</span><span>Part of: For the public</span></div><a class="btn btn-secondary" href="learn-ai.html">See details</a></article>
+        <article class="card result" data-type="programme"><span class="tile"><i data-icon="graduation-cap"></i></span><div class="badges"><span class="badge">Programme</span><span class="badge badge-outline">Courses</span></div><h3 class="t-card">National AI Impact Programme (NAIIP)</h3><p>Build AI skills for your current job or a new one.</p><div class="facts"><span>Type: Programme</span><span>Part of: TechSkills Accelerator (TeSA)</span></div><a class="btn btn-secondary" href="learn-ai.html">See details</a></article>
+      </div>
+      <div class="card agency">
+        <span class="tile"><i data-icon="graduation-cap"></i></span>
+        <div class="txt"><p class="t-category">SkillsFuture, run by SWDA</p><h3 class="t-card">Short AI courses</h3><p>Curated AI courses for working adults from the Skills and Workforce Development Agency, including short ones you can fit around work.</p></div>
+        <a class="ext-link" href="#todo">Go to SkillsFuture<i data-icon="external-link" data-size="20"></i></a>
+      </div>
+      <div class="chips"><span class="t-large c-secondary">Also try</span><a class="chip" href="search.html?q=AI+skills">AI skills</a><a class="chip" href="search.html?q=artificial+intelligence">artificial intelligence</a><a class="chip" href="search.html?q=AI+training">AI training</a><a class="chip" href="search.html?q=SkillsFuture+AI+course">SkillsFuture</a></div>
+    </div>
+
+    <!-- Grants -->
+    <div class="stack gap-32" data-results="grant" hidden>
+      <p class="t-large c-secondary">Including results for grants, funding and programmes.</p>
+      <h2 class="t-subsection">Top match</h2>
+      <div class="grid grid-2">
+        <article class="card result"><span class="tile"><i data-icon="hand-coins"></i></span><div class="badges"><span class="badge">Top match</span><span class="badge badge-outline">Page</span></div><h3 class="t-card">Find a grant or funding</h3><p>See what your company qualifies for and what is open now.</p><div class="facts"><span>Type: Page</span><span>Part of: For businesses</span></div><a class="btn btn-secondary" href="find-a-grant.html">See details</a></article>
+      </div>
+      <h2 class="t-subsection">More results</h2>
+      <div class="grid grid-2">
+        <article class="card result"><span class="tile"><i data-icon="hand-coins"></i></span><div class="badges"><span class="badge">Open now</span><span class="badge badge-outline">Grant</span></div><h3 class="t-card">InvoiceNow Grants</h3><p>Support to start sending and receiving e-invoices.</p><div class="facts"><span>Type: Grant</span><span>Part of: Nationwide E-Invoicing</span></div><a class="btn btn-secondary" href="find-a-grant.html">See details</a></article>
+        <article class="card result"><span class="tile"><i data-icon="sparkles"></i></span><div class="badges"><span class="badge">Open now</span><span class="badge badge-outline">Digital solution</span></div><h3 class="t-card">GenAI Navigator</h3><p>Find generative AI tools that suit your business.</p><div class="facts"><span>Type: Digital solution</span><span>Part of: SMEs Go Digital</span></div><a class="btn btn-secondary" href="find-a-grant.html">See details</a></article>
+      </div>
+      <div class="card agency">
+        <span class="tile"><i data-icon="building-2"></i></span>
+        <div class="txt"><p class="t-category">Enterprise Singapore</p><h3 class="t-card">EDGE Grant</h3><p>Funds pre-approved AI and digital solutions listed on SMEs Go Digital.</p></div>
+        <a class="ext-link" href="#todo">Go to Enterprise Singapore<i data-icon="external-link" data-size="20"></i></a>
+      </div>
+    </div>
+
+    <!-- Scams -->
+    <div class="stack gap-32" data-results="scam" hidden>
+      <h2 class="t-subsection">Top match</h2>
+      <div class="grid grid-2">
+        <article class="card result"><span class="tile"><i data-icon="shield-alert"></i></span><div class="badges"><span class="badge">Top match</span><span class="badge badge-outline">Page</span></div><h3 class="t-card">Use AI safely</h3><p>Simple checks for chatbots, AI agents and AI-made content, at home and at work.</p><div class="facts"><span>Type: Page</span><span>Part of: AI in Singapore</span></div><a class="btn btn-secondary" href="use-ai-safely.html">See details</a></article>
+        <article class="card result"><span class="tile"><i data-icon="circle-help"></i></span><div class="badges"><span class="badge badge-outline">Common questions</span></div><h3 class="t-card">How do I tell if a message is a scam?</h3><p>Signs to look out for, and what to do next.</p><div class="facts"><span>Type: Question</span><span>Part of: Common questions</span></div><a class="btn btn-secondary" href="faq.html#scams">See details</a></article>
+      </div>
+    </div>
+
+    <!-- No results (01.6) -->
+    <div class="stack gap-32" data-results="none" hidden>
+      <div class="state">
+        <span class="tile"><i data-icon="search-x"></i></span>
+        <h2 class="t-subsection" id="noneTitle">No exact matches</h2>
+        <p class="t-large c-secondary">Try fewer or more general words, or go straight to the grants list.</p>
+      </div>
+      <div class="chips"><span class="t-large c-secondary">Try</span><a class="chip" href="search.html?q=grant">grant</a><a class="chip" href="search.html?q=phone+and+internet">phone and internet</a><a class="chip" href="search.html?q=connectivity">connectivity</a><a class="chip" href="search.html?q=digital+solutions+grant">digital solutions</a></div>
+      <div class="grid grid-3">
+        <a class="card intent" href="find-a-grant.html"><span class="tile"><i data-icon="hand-coins"></i></span><span class="top"><b class="t-card">Find a grant or funding</b><i data-icon="chevron-right"></i></span><p>See what your company qualifies for and what is open now.</p></a>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="shell-bottom"></div>
+<script src="js/icons.js?v=35"></script><script src="js/site.js?v=35"></script><script src="js/pages.js?v=35"></script>
+<!-- PROTOTYPE ONLY: handover panel, remove in production -->
+<script src="js/handover.js?v=35"></script>
+</body>
+</html>

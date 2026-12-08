@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components | IMDA front end</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css?v=35"><link rel="stylesheet" href="css/site.css?v=35"><link rel="stylesheet" href="css/pages.css?v=35"><link rel="stylesheet" href="css/library.css?v=35">
+</head>
+<body data-nav="" data-sub="" data-help="off">
+<div id="shell-top"></div>
+<main id="main">
+
+  <section class="lib-intro">
+    <div class="wrap stack gap-12">
+      <h1 class="t-display">Components</h1>
+      <p class="t-large c-secondary">Every shared part of the IMDA site, with a live preview and the HTML to copy.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="lib-layout">
+      <nav class="otp" aria-label="On this page">
+        <p class="hd">On this page</p>
+        <a href="#c01" class="active">Site shell</a>
+        <a href="#c02">Hero</a>
+        <a href="#c03">Cards</a>
+        <a href="#c04">Buttons and labels</a>
+        <a href="#c05">Forms</a>
+        <a href="#c06">Disclosure and navigation</a>
+        <a href="#c07">Help</a>
+        <a href="#c08">Feedback</a>
+        <a href="#c09">Dialog</a>
+        <a href="#c10">CODI and stickers</a>
+      </nav>
+
+      <div class="lib-sections">
+
+        <!-- 01 Site shell -->
+        <section class="lib-section" id="c01">
+          <div class="head"><p class="t-category">01</p><h2 class="t-section">Site shell</h2><p class="t-large c-secondary">The parts every page shares. js/site.js writes them into two empty mount points, so there is one copy for the whole site. You can see them live at the top and bottom of this page.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Mount points</h3>
+            <p>Put these two empty divs around <code>main</code> on every template, then load the scripts in this order.</p>
+            <div class="lib-note"><p>In the CMS, render the shell server-side as global partials instead. Keep the class names and data attributes the same so the behaviours in site.js keep working.</p></div>
+            <details class="lib-code"><summary>Show HTML</summary><pre><code>&lt;body data-nav="grants" data-sub="Grants and funding"&gt;
+&lt;div id="shell-top"&gt;&lt;/div&gt;
+&lt;main id="main"&gt;
+  ...
+&lt;/main&gt;
+&lt;div id="shell-bottom"&gt;&lt;/div&gt;
+&lt;script src="js/icons.js?v=35"&gt;&lt;/script&gt;&lt;script src="js/site.js?v=35"&gt;&lt;/script&gt;&lt;script src="js/pages.js?v=35"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre></details>
+            <div class="lib-attrs">
+              <p><code>data-nav</code> marks the current main menu item: grants, digital, licences, learning or aisg.</p>
+              <p><code>data-sub</code> marks the current sub-header link by its label, such as Grants and funding.</p>
+              <p><code>data-profile</code> sets the profile on hub pages: business or public.</p>
+              <p><code>data-help="off"</code> hides the help strip.</p>
+            </div>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Masthead</h3>
+            <p>Government agency banner with How to identify and links to About IMDA and News and events.</p>
+            <div class="lib-note"><p>Rendered by <code>headerHTML()</code> as <code>.masthead</code>. The corporate links hide under 768px.</p></div>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Header with main menu</h3>
+            <p>Logo, main menu with a panel of tasks for each group, search and Ask CODI.</p>
+            <div class="lib-note"><p>Rendered as <code>.site-header</code>. Each group is a <code>.nav-item[data-nav]</code> with a <code>.nav-trigger</code> button and a <code>.nav-panel</code> of <code>.menu-link</code> items. The search button opens <code>.search-pop</code>. Under 1100px the menu moves into the mobile menu.</p></div>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Profile sub-header and profile menu</h3>
+            <p>Lets people pick For businesses or For the public, then shows task links for that profile.</p>
+            <div class="lib-note"><p>Rendered as <code>.subheader[data-profile]</code> with a <code>.profile-pill</code>, a <code>.profile-menu</code> of <code>.profile-opt</code> items and <code>.sub-link</code> task links. The bar colour follows the profile. The choice is kept in localStorage under <code>imda-profile</code>, and a toast offers Undo.</p></div>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Mobile menu</h3>
+            <p>Full screen menu opened by the menu button under 1100px.</p>
+            <div class="lib-note"><p>Rendered as <code>.mnav</code>. Each <code>.mnav-group</code> opens in place, and <code>.mnav-extra</code> holds Ask CODI and the corporate links. Escape or the close button shuts it.</p></div>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Footer</h3>
+            <p>Four columns of links, legal links and the date the site was last updated.</p>
+            <div class="lib-note"><p>Rendered by <code>footerHTML()</code> as <code>.site-footer</code> with <code>.foot-cols</code> and <code>.foot-legal</code>. The same call adds the help strip and the <code>#toast</code> region.</p></div>
+          </div>
+        </section>
+
+        <!-- 02 Hero -->
+        <section class="lib-section" id="c02">
+          <div class="head"><p class="t-category">02</p><h2 class="t-section">Hero</h2><p class="t-large c-secondary">The top of every page. Pick a theme with <code>data-theme</code> and site.js draws the photo into the blob shape.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Hero banner, purple</h3>
+            <p>Default theme for home, topic and assistant pages. Set the photo with <code>.hero-art[data-img]</code>.</p>
+            <template class="lib-example" data-title="Hero banner, purple" data-flush>
+              <section class="hero" data-theme="purple">
+                <div class="wrap">
+                  <div class="hero-text">
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">AI in Singapore</span></nav>
+                    <div><span class="badge badge-secondary">Topic for everyone</span></div>
+                    <h1 class="t-display">AI in Singapore</h1>
+                    <p class="t-intro">How Singapore uses AI, keeps it safe, and helps you get started. Read it as a short story, or jump to what you need.</p>
+                    <div class="row gap-12 flex-wrap"><a class="btn btn-secondary" href="ai.html#paths">Find your path</a><a class="btn btn-secondary" href="ask-codi.html">Ask CODI about AI</a></div>
+                  </div>
+                </div>
+                <div class="hero-art" data-img="assets/img/36bc4c84.jpg"></div>
+              </section>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Hero banner, blue</h3>
+            <p>Theme for business pages.</p>
+            <template class="lib-example" data-title="Hero banner, blue" data-flush>
+              <section class="hero" data-theme="blue">
+                <div class="wrap">
+                  <div class="hero-text">
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">For businesses</span></nav>
+                    <h1 class="t-display">For businesses</h1>
+                    <p class="t-intro">What do you want to do? Choose your type of business to see the best fits first.</p>
+                    <div class="hub-filter">
+                      <span class="t-field" id="libBizLbl">Business type (optional)</span>
+                      <div class="select">
+                        <button class="select-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="libBizLbl"><span>All businesses</span><i data-icon="chevron-down" data-size="20"></i></button>
+                        <div class="select-list" role="listbox">
+                          <button role="option" aria-selected="true">All businesses</button>
+                          <button role="option">Start-up</button>
+                          <button role="option">SME</button>
+                          <button role="option">Multinational corporation</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="hero-art" data-img="assets/img/1aa7163c.jpg"></div>
+              </section>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Hero banner, teal</h3>
+            <p>Theme for pages for the public.</p>
+            <template class="lib-example" data-title="Hero banner, teal" data-flush>
+              <section class="hero" data-theme="teal">
+                <div class="wrap">
+                  <div class="hero-text gap-18">
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">For the public</span></nav>
+                    <h1 class="t-display">For you and your family</h1>
+                    <p class="t-intro">Learn AI and digital skills, spot and avoid scams, explore tech careers, and help family get online.</p>
+                  </div>
+                </div>
+                <div class="hero-art" data-img="assets/img/3e520db2.jpg"></div>
+              </section>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Hero with mascot</h3>
+            <p>Shows CODI in a tinted blob instead of a photo. Leave <code>data-img</code> empty and set <code>data-mascot</code>.</p>
+            <template class="lib-example" data-title="Hero with mascot" data-flush>
+              <section class="hero" data-theme="purple">
+                <div class="wrap">
+                  <div class="hero-text gap-18">
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Ask CODI</span></nav>
+                    <h1 class="t-display">Ask CODI</h1>
+                    <p class="t-intro">Tap a topic and CODI takes you to the right page.</p>
+                  </div>
+                </div>
+                <div class="hero-art" data-img="" data-mascot="assets/codi/mascot.png" role="img" aria-label="CODI, IMDA's robot mascot, winking and making a heart sign"></div>
+              </section>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Breadcrumbs</h3>
+            <p>Shows where the page sits. The last item is the current page and is not a link.</p>
+            <template class="lib-example" data-title="Breadcrumbs" data-surface="purple">
+              <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="business.html">For businesses</a><span>/</span><span aria-current="page">Grants and funding</span></nav>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">What you can do box</h3>
+            <p>Glass panel in the hero that lists what the page helps with.</p>
+            <template class="lib-example" data-title="What you can do box" data-surface="blue">
+              <div class="glass">
+                <p class="lbl">WHAT YOU CAN DO</p>
+                <ul>
+                  <li><span class="tick"><i data-icon="check" data-size="14"></i></span>Find grants and programmes that fit your type of business and needs.</li>
+                  <li><span class="tick"><i data-icon="check" data-size="14"></i></span>See which ones are open now.</li>
+                  <li><span class="tick"><i data-icon="check" data-size="14"></i></span>Support from other agencies, such as Enterprise Singapore, is listed too.</li>
+                </ul>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Hero search</h3>
+            <p>Popular searches and the search field from the home hero. Searches go to the search page.</p>
+            <template class="lib-example" data-title="Hero search" data-surface="purple">
+              <div class="hero-text gap-28">
+                <div class="hero-popular"><span class="lbl">Popular:</span>
+                  <a class="chip chip-white" href="search.html?q=grants+for+SMEs">Grants for SMEs</a>
+                  <a class="chip chip-white" href="search.html?q=AI+courses">AI courses</a>
+                  <a class="chip chip-white" href="use-ai-safely.html">Spot a scam</a>
+                </div>
+                <form class="search-field" action="search.html" role="search" data-search>
+                  <label class="sr-only" for="libHeroQ">Search IMDA</label>
+                  <input id="libHeroQ" name="q" placeholder='Try "AI course for working adults" or "grant for my shop"'>
+                  <button aria-label="Search"><i data-icon="search"></i></button>
+                </form>
+              </div>
+            </template>
+          </div>
+        </section>
+
+        <!-- 03 Cards -->
+        <section class="lib-section" id="c03">
+          <div class="head"><p class="t-category">03</p><h2 class="t-section">Cards</h2><p class="t-large c-secondary">Cards that link to a task, a result, a story or another agency.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Intent card</h3>
+            <p>A task people come to do. The whole card is one link.</p>
+            <template class="lib-example" data-title="Intent card">
+              <div class="grid grid-2">
+                <a class="card intent" href="find-a-grant.html"><span class="tile"><i data-icon="hand-coins"></i></span><span class="top"><b class="t-card">Find a grant or funding</b><i data-icon="chevron-right"></i></span><p>See what your company qualifies for and what is open now.</p></a>
+                <a class="card intent" href="learn-ai.html"><span class="tile"><i data-icon="sparkles"></i></span><span class="top"><b class="t-card">Find an AI course</b><i data-icon="chevron-right"></i></span><p>Short courses for students, working adults and seniors.</p></a>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Result card</h3>
+            <p>A grant, programme, guide or search result with badges, facts and a details button. Add <code>.closed</code> when it has ended.</p>
+            <template class="lib-example" data-title="Result card">
+              <div class="grid grid-2">
+                <article class="card result">
+                  <span class="tile"><i data-icon="sparkles"></i></span>
+                  <div class="badges"><span class="badge">Open now</span><span class="badge badge-outline">Digital solution</span></div>
+                  <h3 class="t-card">GenAI Navigator</h3>
+                  <p>Find generative AI tools that suit your business.</p>
+                  <div class="facts"><span>Type: Digital solution</span><span>Part of: SMEs Go Digital</span></div>
+                  <a class="btn btn-secondary" href="#todo">See details</a>
+                </article>
+                <article class="card result closed">
+                  <span class="tile"><i data-icon="hand-coins"></i></span>
+                  <div class="badges"><span class="badge badge-closed">Closed</span><span class="badge badge-outline">Grant</span></div>
+                  <h3 class="t-card">Productivity Solutions Grant (PSG)</h3>
+                  <p>Closed on 29 Sep 2026. Pre-approved solutions are now funded through the EDGE Grant.</p>
+                  <div class="facts"><span>Type: Grant</span><span>Closed: 29 Sep 2026</span></div>
+                  <a class="btn btn-secondary" href="#todo">See the EDGE Grant</a>
+                </article>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Result card with image</h3>
+            <p>The same result card with a photo on top. Used for guides.</p>
+            <template class="lib-example" data-title="Result card with image">
+              <div class="grid grid-2">
+                <article class="card result result-img"><img src="assets/img/5d8132c8.jpg" alt=""><div class="body"><div class="badges"><span class="badge">Guide</span></div><h3 class="t-card"><a class="card-link" href="#todo">Safe and secure use of generative AI</a></h3><p>Tips for people using generative AI tools in daily life.</p><div class="facts"><span>For individuals</span><span>2 PDFs</span></div></div></article>
+                <article class="card result result-img"><img src="assets/img/73f01696.jpg" alt=""><div class="body"><div class="badges"><span class="badge">Guide</span></div><h3 class="t-card"><a class="card-link" href="#todo">Using personal AI agents</a></h3><p>What to know before you let an AI agent act for you.</p><div class="facts"><span>For individuals</span><span>PDF and image</span></div></div></article>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Agency card</h3>
+            <p>Support run by another agency, with an external link to their site.</p>
+            <template class="lib-example" data-title="Agency card">
+              <div class="card agency">
+                <span class="tile"><i data-icon="building-2"></i></span>
+                <div class="txt"><p class="t-category">Enterprise Singapore</p><h3 class="t-card">EDGE Grant</h3><p>Funds pre-approved AI and digital solutions listed on SMEs Go Digital.</p></div>
+                <a class="ext-link" href="#todo">Go to Enterprise Singapore<i data-icon="external-link" data-size="20"></i></a>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Story card</h3>
+            <p>News, events and real stories with a photo.</p>
+            <template class="lib-example" data-title="Story card">
+              <div class="grid grid-2">
+                <a class="card story" href="#todo"><img src="assets/img/1aa62d71.jpg" alt=""><span class="body"><span class="title"><b class="t-story">Digital for Life Festival 2026</b><i data-icon="chevron-right" data-size="20"></i></span><p>Activities for all ages to learn and stay safe online.</p></span></a>
+                <a class="card story" href="#todo"><img src="assets/img/08cb2550.jpg" alt=""><span class="body"><span class="title"><b class="t-story">Singapore Data Festival 2026</b><i data-icon="chevron-right" data-size="20"></i></span><p>Talks and showcases on data and AI.</p></span></a>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Profile card</h3>
+            <p>Sends people to the business or public hub and sets their profile on the way.</p>
+            <template class="lib-example" data-title="Profile card">
+              <div class="grid grid-2">
+                <article class="card profile-card">
+                  <div class="illus"><img src="assets/illus/growth-arrow.svg" alt=""></div>
+                  <h3 class="t-content">For businesses</h3>
+                  <p class="t-large">Funding, going digital, training your team, and licences. Find what your company qualifies for and what is open now.</p>
+                  <div class="tags"><span class="tag">Start-ups</span><span class="tag">SMEs</span><span class="tag">Multinational corporations</span></div>
+                  <a class="btn btn-primary" href="business.html" data-set-profile="business">Explore more for my business</a>
+                </article>
+                <article class="card profile-card">
+                  <div class="illus"><img src="assets/illus/conversation.svg" alt=""></div>
+                  <h3 class="t-content">I am a member of the public</h3>
+                  <p class="t-large">Learn AI and new skills, stay safe from scams, get connected, and find scholarships and jobs.</p>
+                  <div class="tags"><span class="tag">Students</span><span class="tag">Professionals</span><span class="tag">Seniors</span></div>
+                  <a class="btn btn-primary" href="public.html" data-set-profile="public">Explore what I can do</a>
+                </article>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Featured topic and topic list</h3>
+            <p>One featured topic with a photo, next to a short list of other topics.</p>
+            <template class="lib-example" data-title="Featured topic and topic list" data-surface="subtle">
+              <div class="topics-row">
+                <a class="featured" href="ai.html">
+                  <img src="assets/img/e38d1bd8.jpg" alt="Marina Bay skyline at dusk">
+                  <span class="body"><span class="badge">Featured topic</span><b class="t-card-lg">AI in Singapore</b><span class="t-large c-secondary">How AI is used, how it is kept safe, and how you or your business can get started.</span><span class="btn btn-primary">Explore AI in Singapore</span></span>
+                </a>
+                <div class="topic-list">
+                  <a class="topic" href="use-ai-safely.html"><span class="tile tile-sm"><i data-icon="shield-alert" data-size="18"></i></span><b class="t-small">Scams and staying safe online</b><span class="arr">&rarr;</span></a>
+                  <a class="topic" href="#todo"><span class="tile tile-sm"><i data-icon="cpu" data-size="18"></i></span><b class="t-small">Going digital</b><span class="arr">&rarr;</span></a>
+                  <a class="topic" href="#todo"><span class="tile tile-sm"><i data-icon="rocket" data-size="18"></i></span><b class="t-small">Tech careers and skills</b><span class="arr">&rarr;</span></a>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Question card</h3>
+            <p>A question people ask, a short answer and a link to more.</p>
+            <template class="lib-example" data-title="Question card">
+              <div class="grid grid-3">
+                <div class="question"><span class="tile tile-bold"><i data-icon="message-circle"></i></span><h3 class="t-card">What should I keep out of a chatbot?</h3><p>Personal details like your NRIC, passwords and bank details.</p><a class="link-arrow" href="use-ai-safely.html#guides">More tips &rarr;</a></div>
+                <div class="question"><span class="tile tile-bold"><i data-icon="shield-check"></i></span><h3 class="t-card">Can I trust what AI tells me?</h3><p>Check important facts with a trusted source before you act on them.</p><a class="link-arrow" href="use-ai-safely.html#guides">More tips &rarr;</a></div>
+                <div class="question"><span class="tile tile-bold"><i data-icon="bot"></i></span><h3 class="t-card">What if an AI agent acts for me?</h3><p>Set clear limits on what it can do, and check before it pays or shares anything.</p><a class="link-arrow" href="use-ai-safely.html#guides">Using AI agents &rarr;</a></div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Stat</h3>
+            <p>One big number with a short line that explains it.</p>
+            <template class="lib-example" data-title="Stat">
+              <div class="grid grid-3 gap-20">
+                <div class="card stat"><span class="t-display">18.9%</span><p>of companies using AI redesigned roles</p></div>
+                <div class="card stat"><span class="t-display">13.9%</span><p>created new AI jobs</p></div>
+                <div class="card stat"><span class="t-display">6.2%</span><p>cut headcount</p></div>
+              </div>
+            </template>
+          </div>
+        </section>
+
+        <!-- 04 Buttons and labels -->
+        <section class="lib-section" id="c04">
+          <div class="head"><p class="t-category">04</p><h2 class="t-section">Buttons and labels</h2><p class="t-large c-secondary">Actions, links, filters and the small labels on cards.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Buttons</h3>
+            <p>Primary for the main action, secondary for the rest, and text for quiet links. Add <code>.flush</code> to a text button to drop its side padding.</p>
+            <template class="lib-example" data-title="Buttons">
+              <div class="row gap-12 flex-wrap"><a class="btn btn-primary" href="#todo">See the MOM findings</a><a class="btn btn-secondary" href="#todo">Listen to the IMDA and McKinsey podcast</a><a class="btn btn-text" href="#todo">Learn tech skills with TeSA</a></div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Link with arrow</h3>
+            <p>A text link at the bottom of a question or picture card.</p>
+            <template class="lib-example" data-title="Link with arrow">
+              <a class="link-arrow" href="use-ai-safely.html">More tips &rarr;</a>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">External link</h3>
+            <p>A link that leaves the IMDA site, with the external link icon.</p>
+            <template class="lib-example" data-title="External link">
+              <a class="ext-link" href="#todo">Go to SkillsFuture<i data-icon="external-link" data-size="20"></i></a>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Share buttons</h3>
+            <p>Round icon buttons and labelled buttons. <code>data-share</code> picks the action, and Copy link copies the page address.</p>
+            <template class="lib-example" data-title="Share buttons">
+              <div class="share"><span class="t-large c-muted-light">Share this explainer</span>
+                <div class="share-btns">
+                  <a class="share-btn" href="#" data-share="whatsapp" data-label="WhatsApp" aria-label="Share on WhatsApp"><i data-icon="whatsapp" data-size="18"></i></a>
+                  <a class="share-btn" href="#" data-share="linkedin" data-label="LinkedIn" aria-label="Share on LinkedIn"><i data-icon="linkedin" data-size="18"></i></a>
+                  <a class="share-btn" href="#" data-share="facebook" data-label="Facebook" aria-label="Share on Facebook"><i data-icon="facebook" data-size="18"></i></a>
+                  <a class="share-btn" href="#" data-share="x" data-label="X" aria-label="Share on X"><i data-icon="x" data-size="18"></i></a>
+                  <a class="share-btn lbl" href="#" data-share="copy"><i data-icon="link" data-size="16"></i>Copy link</a>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">App coloured share buttons</h3>
+            <p>Add <code>.app-wa</code> or <code>.app-tg</code> to tint a labelled button in WhatsApp or Telegram colours.</p>
+            <template class="lib-example" data-title="App coloured share buttons">
+              <div class="share-btns">
+                <a class="share-btn lbl app-wa" href="#" data-share="whatsapp" data-label="WhatsApp"><i data-icon="whatsapp" data-size="16"></i>Share these questions as a card on WhatsApp</a>
+                <a class="share-btn lbl app-tg" href="#" data-share="telegram" data-label="Telegram"><i data-icon="telegram" data-size="16"></i>Telegram</a>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Chips, pick one</h3>
+            <p>A filter where only one chip is on at a time. Set <code>data-chips="single"</code> on the group.</p>
+            <template class="lib-example" data-title="Chips, pick one">
+              <div class="chips" data-chips="single" aria-label="Language"><button class="chip" aria-pressed="true">English</button><button class="chip" aria-pressed="false" lang="zh">中文</button><button class="chip" aria-pressed="false" lang="ms">Melayu</button><button class="chip" aria-pressed="false" lang="ta">தமிழ்</button></div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Chips, pick many</h3>
+            <p>A filter where any number of chips can be on. Set <code>data-chips="multi"</code> on the group.</p>
+            <template class="lib-example" data-title="Chips, pick many">
+              <div class="chips" data-chips="multi" aria-label="Filter courses">
+                <button class="chip" aria-pressed="true">Short course</button><button class="chip" aria-pressed="false">Longer programme</button><button class="chip" aria-pressed="true">Funding support</button><button class="chip" aria-pressed="false">Online</button><button class="chip" aria-pressed="false">In person</button><button class="chip" aria-pressed="false">No tech background</button>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Link chips</h3>
+            <p>Chips that go to a page, such as suggested searches.</p>
+            <template class="lib-example" data-title="Link chips">
+              <div class="chips"><span class="t-large c-secondary">Also try</span><a class="chip" href="search.html?q=AI+skills">AI skills</a><a class="chip" href="search.html?q=artificial+intelligence">artificial intelligence</a><a class="chip" href="search.html?q=AI+training">AI training</a><a class="chip" href="search.html?q=SkillsFuture+AI+course">SkillsFuture</a></div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Tags</h3>
+            <p>Who a card is for. Tags are labels, not links.</p>
+            <template class="lib-example" data-title="Tags">
+              <div class="tags"><span class="tag">Start-ups</span><span class="tag">SMEs</span><span class="tag">Multinational corporations</span></div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Badges</h3>
+            <p>Status and type on a card: filled, secondary, outline and closed.</p>
+            <template class="lib-example" data-title="Badges">
+              <div class="badges"><span class="badge">Open now</span><span class="badge badge-secondary">Topic for everyone</span><span class="badge badge-outline">Digital solution</span><span class="badge badge-closed">Closed</span></div>
+            </template>
+          </div>
+        </section>
+
+        <!-- 05 Forms -->
+        <section class="lib-section" id="c05">
+          <div class="head"><p class="t-category">05</p><h2 class="t-section">Forms</h2><p class="t-large c-secondary">Inputs for search and filters. Every control has a visible or screen reader label.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Search field</h3>
+            <p>Rounded search box with a search button. Add <code>data-search</code> so an empty search does not submit.</p>
+            <template class="lib-example" data-title="Search field">
+              <form class="search-field" action="search.html" role="search" data-search><label class="sr-only" for="libQ">Search IMDA</label>
+                <input id="libQ" name="q" placeholder='Try "AI course for working adults" or "grant for my shop"'><button aria-label="Search"><i data-icon="search"></i></button></form>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Select</h3>
+            <p>Custom dropdown for sort and filter choices. It sends a <code>selectchange</code> event with the picked value.</p>
+            <template class="lib-example" data-title="Select">
+              <div class="select">
+                <button class="select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort results"><span>Most relevant</span><i data-icon="chevron-down" data-size="20"></i></button>
+                <div class="select-list" role="listbox">
+                  <button role="option" aria-selected="true" data-value="rel">Most relevant</button>
+                  <button role="option" data-value="az">A to Z</button>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Checkbox</h3>
+            <p>Pick any number of options.</p>
+            <template class="lib-example" data-title="Checkbox">
+              <div class="stack gap-12">
+                <label class="check"><input type="checkbox" name="need" value="digital" checked><span class="box"><i data-icon="check" data-size="12"></i></span>Go digital</label>
+                <label class="check"><input type="checkbox" name="need" value="ai" checked><span class="box"><i data-icon="check" data-size="12"></i></span>Use AI</label>
+                <label class="check"><input type="checkbox" name="need" value="train"><span class="box"><i data-icon="check" data-size="12"></i></span>Train my team</label>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Radio</h3>
+            <p>Pick one option from a short list.</p>
+            <template class="lib-example" data-title="Radio">
+              <div class="stack gap-12">
+                <label class="radio"><input type="radio" name="size" value="startup"><span class="dot"></span>Start-up</label>
+                <label class="radio"><input type="radio" name="size" value="sme" checked><span class="dot"></span>SME</label>
+                <label class="radio"><input type="radio" name="size" value="mnc"><span class="dot"></span>Multinational corporation</label>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Switch</h3>
+            <p>Turns one setting on or off straight away.</p>
+            <template class="lib-example" data-title="Switch">
+              <label class="switch"><input type="checkbox" checked><span class="track"></span>Show only what is open now</label>
+            </template>
+          </div>
+        </section>
+
+        <!-- 06 Disclosure and navigation -->
+        <section class="lib-section" id="c06">
+          <div class="head"><p class="t-category">06</p><h2 class="t-section">Disclosure and navigation</h2><p class="t-large c-secondary">Ways to show more and to move around a long page.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Accordion with Expand all</h3>
+            <p>Questions that open in place. The Expand all button points at the accordion with <code>data-expand-all</code>.</p>
+            <template class="lib-example" data-title="Accordion with Expand all">
+              <div class="faq-split">
+                <div class="intro"><h2 class="t-section">Questions people ask</h2><p class="t-large c-secondary">Quick answers to common questions.</p><button class="btn btn-text flush" data-expand-all="#libFaq">Expand all</button></div>
+                <div class="accordion" id="libFaq">
+                  <div class="acc-item"><button class="acc-head" aria-expanded="true"><span class="t-accordion">What is AI, in plain words?</span><i data-icon="chevron-down"></i></button><div class="acc-body"><p>AI is technology that learns from data, so it can do tasks that usually need people, like understanding language, spotting patterns or making predictions. You may already see it in healthcare, banking and at work.</p></div></div>
+                  <div class="acc-item"><button class="acc-head" aria-expanded="false"><span class="t-accordion">How do I use AI tools safely?</span><i data-icon="chevron-down"></i></button><div class="acc-body"><p>Keep personal details, passwords and bank details out of chatbots. Check important facts with a trusted source before you act on them.</p><a href="use-ai-safely.html">Read Use AI safely<i data-icon="chevron-right" data-size="18"></i></a></div></div>
+                  <div class="acc-item"><button class="acc-head" aria-expanded="false"><span class="t-accordion">What is an AI agent?</span><i data-icon="chevron-down"></i></button><div class="acc-body"><p>An AI agent is AI that can take actions for you, such as booking, buying or sending messages. Set clear limits on what it can do, and check before it pays or shares anything.</p></div></div>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">On this page menu</h3>
+            <p>Sticky menu beside a long page. site.js marks the section in view. Under 1100px it becomes a row of pills. The menu on the left of this page is a live one.</p>
+            <template class="lib-example" data-title="On this page menu">
+              <nav class="otp" aria-label="On this page">
+                <p class="hd">On this page</p>
+                <p class="grp">For you</p>
+                <a href="#using-ai" class="active">Using AI tools safely</a>
+                <p class="grp">For organisations</p>
+                <a href="#keeping-safe">Keeping AI safe</a>
+                <a href="#ai-verify">AI Verify</a>
+                <a href="#built-here">AI built in Singapore</a>
+                <p class="grp">Learn and get support</p>
+                <a href="#learn">Learn AI and get support</a>
+                <a href="#future-work">AI and the future of work</a>
+              </nav>
+            </template>
+          </div>
+        </section>
+
+        <!-- 07 Help -->
+        <section class="lib-section" id="c07">
+          <div class="head"><p class="t-category">07</p><h2 class="t-section">Help</h2><p class="t-large c-secondary">Ways to get help that sit at the end of a page or float over it.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Help strip</h3>
+            <p>Four ways to get help above the footer.</p>
+            <div class="lib-note"><p>site.js renders this in <code>footerHTML()</code> from the <code>HELP</code> list, inside <code>section.help#get-help</code>. It is off on this page with <code>data-help="off"</code>, so the card is shown below on its own.</p></div>
+            <template class="lib-example" data-title="Help strip">
+              <div class="help-card">
+                <h2 class="t-subsection">Still not sure? Get help your way</h2>
+                <div class="grid grid-4">
+                  <div class="help-way"><span class="tile"><i data-icon="message-circle"></i></span><h3 class="t-small">Ask CODI</h3><p>Ask a question and CODI will point you to the right page.</p><a class="btn btn-text" href="ask-codi.html">Ask CODI</a></div>
+                  <div class="help-way"><span class="tile"><i data-icon="mail"></i></span><h3 class="t-small">Send us a question</h3><p>One short form. We reply by email.</p><a class="btn btn-text" href="#todo">Open the form</a></div>
+                  <div class="help-way"><span class="tile"><i data-icon="headset"></i></span><h3 class="t-small">Talk to a person</h3><p>Call or book a chat with our team.</p><a class="btn btn-text" href="#todo">See contact options</a></div>
+                  <div class="help-way"><span class="tile"><i data-icon="circle-help"></i></span><h3 class="t-small">Common questions</h3><p>Quick answers people ask most.</p><a class="btn btn-text" href="faq.html">Read the FAQ</a></div>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Ask CODI button</h3>
+            <p>Gradient button with the bot icon that opens Ask CODI. Used in the site header (icon only under 1100px), the mobile menu and in-page actions. Text links to Ask CODI stay as plain links.</p>
+            <template class="lib-example" data-title="Ask CODI button">
+              <a class="btn-codi" href="ask-codi.html"><span class="orb"><i data-icon="bot" data-size="20"></i></span>Ask CODI</a>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">CTA card</h3>
+            <p>Dark card near the end of a page that hands off to CODI, with topic chips.</p>
+            <template class="lib-example" data-title="CTA card">
+              <div class="cta-card">
+                <div class="txt"><h2 class="t-section">Not sure where to start with AI?</h2><p class="t-large">Tap a topic and CODI takes you to the right page, programme or guide.</p>
+                  <div class="chips"><a class="chip" href="business.html">AI for my business</a><a class="chip" href="learn-ai.html">Learn AI skills</a><a class="chip" href="use-ai-safely.html">Use AI safely</a><a class="chip" href="ai.html#ai-verify">AI Verify</a></div></div>
+                <a class="btn btn-secondary" href="ask-codi.html">Ask CODI about AI</a>
+              </div>
+            </template>
+          </div>
+        </section>
+
+        <!-- 08 Feedback -->
+        <section class="lib-section" id="c08">
+          <div class="head"><p class="t-category">08</p><h2 class="t-section">Feedback</h2><p class="t-large c-secondary">Short messages after an action, and what to show when nothing matches.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Toast</h3>
+            <p>A short message at the bottom of the screen. Call <code>window.imdaToast(html, ms)</code> to show it in the shared <code>#toast</code> region. It hides after 5 seconds by default.</p>
+            <template class="lib-example" data-title="Toast" data-static>
+              <div class="toast show" role="status" aria-live="polite"><i data-icon="check" data-size="20"></i><span>Links in this bar now show business tasks.</span><button type="button" data-undo>Undo</button></div>
+            </template>
+            <div class="lib-actions"><button class="btn btn-secondary" type="button" data-lib-toast>Show a toast</button></div>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">No results</h3>
+            <p>When a search finds nothing, say so and offer other words to try.</p>
+            <template class="lib-example" data-title="No results">
+              <div class="stack gap-32">
+                <div class="state">
+                  <span class="tile"><i data-icon="search-x"></i></span>
+                  <h2 class="t-subsection">No exact matches</h2>
+                  <p class="t-large c-secondary">Try fewer or more general words, or go straight to the grants list.</p>
+                </div>
+                <div class="chips"><span class="t-large c-secondary">Try</span><a class="chip" href="search.html?q=grant">grant</a><a class="chip" href="search.html?q=phone+and+internet">phone and internet</a><a class="chip" href="search.html?q=connectivity">connectivity</a><a class="chip" href="search.html?q=digital+solutions+grant">digital solutions</a></div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Empty note</h3>
+            <p>Shown in place of a list when the filters leave nothing to show.</p>
+            <template class="lib-example" data-title="Empty note">
+              <p class="empty-note">Nothing matches these filters yet. Try fewer needs, or clear all to see everything.</p>
+            </template>
+          </div>
+        </section>
+
+        <!-- 09 Dialog -->
+        <section class="lib-section" id="c09">
+          <div class="head"><p class="t-category">09</p><h2 class="t-section">Dialog</h2><p class="t-large c-secondary">A focused task over the page, such as getting a sticker pack.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Dialog</h3>
+            <p>A dimmed scrim with a white panel. On a page it is fixed, starts <code>hidden</code>, keeps focus inside and closes with Escape. It is shown inline here.</p>
+            <template class="lib-example" data-title="Dialog" data-flush data-static>
+              <div class="dlg-scrim">
+                <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="libDlgTitle">
+                  <div class="dlg-head"><div><h2 class="t-subsection" id="libDlgTitle">CODI feels it all</h2><p class="c-secondary">Scan a code with your phone camera to add the stickers.</p></div><button class="dlg-close" type="button" aria-label="Close"><i data-icon="close" data-size="18"></i></button></div>
+                  <div class="dlg-body"><div class="dlg-sheet-wrap"><img class="dlg-sheet" src="assets/codi/pack-feels.png" alt="CODI feels it all sticker sheet"></div><div class="dlg-codes"><div class="dlg-group"><p class="dlg-label">Animated stickers</p><div class="dlg-qrs"><figure class="qr is-picked"><img src="assets/codi/qr-feels-wa-animated.png" alt="QR code for CODI feels it all on WhatsApp"><figcaption class="app-wa"><i data-icon="whatsapp" data-size="16"></i>WhatsApp</figcaption></figure><figure class="qr"><img src="assets/codi/qr-feels-tg-animated.png" alt="QR code for CODI feels it all on Telegram"><figcaption class="app-tg"><i data-icon="telegram" data-size="16"></i>Telegram</figcaption></figure></div></div><div class="dlg-group"><p class="dlg-label">Static stickers</p><div class="dlg-qrs"><figure class="qr is-picked"><img src="assets/codi/qr-feels-wa-static.png" alt="QR code for CODI feels it all on WhatsApp"><figcaption class="app-wa"><i data-icon="whatsapp" data-size="16"></i>WhatsApp</figcaption></figure><figure class="qr"><img src="assets/codi/qr-feels-tg-static.png" alt="QR code for CODI feels it all on Telegram"><figcaption class="app-tg"><i data-icon="telegram" data-size="16"></i>Telegram</figcaption></figure></div></div></div></div>
+                  <div class="dlg-foot"><p>On your phone? Open the pack in the app.</p><div class="share-btns"><a class="share-btn lbl app-wa" href="#todo" data-open-app="WhatsApp"><i data-icon="whatsapp" data-size="16"></i>Open WhatsApp</a><a class="share-btn lbl app-tg" href="#todo" data-open-app="Telegram"><i data-icon="telegram" data-size="16"></i>Open Telegram</a></div></div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </section>
+
+        <!-- 10 CODI and stickers -->
+        <section class="lib-section" id="c10">
+          <div class="head"><p class="t-category">10</p><h2 class="t-section">CODI and stickers</h2><p class="t-large c-secondary">The chat with CODI and the sticker packs on Ask CODI.</p></div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Chat messages</h3>
+            <p>CODI on the left, the person on the right, and three dots while CODI types. Picked chips are locked and the others are dimmed.</p>
+            <template class="lib-example" data-title="Chat messages" data-surface="subtle">
+              <div class="stack gap-20">
+                <div class="msg-row"><span class="avatar avatar-codi" aria-hidden="true"><img src="assets/codi/mascot.png" alt=""></span><div class="msg"><p>Hi, I am CODI. Who are you here for?</p><div class="chips"><button class="chip" data-i="0" disabled aria-pressed="true">For businesses</button><button class="chip is-dim" data-i="1" disabled aria-pressed="false">For everyone</button></div></div></div>
+                <div class="msg-row me"><span class="avatar avatar-you" aria-hidden="true"><i data-icon="user" data-size="22"></i></span><div class="msg me">For businesses</div></div>
+                <div class="msg-row"><span class="avatar avatar-codi" aria-hidden="true"><img src="assets/codi/mascot.png" alt=""></span><div class="msg"><p>IMDA grants and programmes are on one page, and you can see what is open now. Pre-approved AI solutions are funded through the EDGE Grant from Enterprise Singapore.</p><a class="btn btn-primary" href="find-a-grant.html">Go to Grants and funding</a></div></div>
+                <div class="msg-row"><span class="avatar avatar-codi" aria-hidden="true"><img src="assets/codi/mascot.png" alt=""></span><div class="msg typing"><i></i><i></i><i></i></div></div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Chat panel with mascot</h3>
+            <p>CODI stands beside the chat panel and the panel points at CODI. Under 768px CODI sits on top.</p>
+            <template class="lib-example" data-title="Chat panel with mascot">
+              <div class="chat-row">
+                <img class="chat-codi" src="assets/codi/mascot.png" alt="">
+                <div class="chat-panel">
+                  <div class="stack gap-20" aria-live="polite">
+                    <div class="msg-row"><span class="avatar avatar-codi" aria-hidden="true"><img src="assets/codi/mascot.png" alt=""></span><div class="msg"><p>Hi, I am CODI. Who are you here for?</p><div class="chips"><button class="chip" data-i="0">For businesses</button><button class="chip" data-i="1">For everyone</button></div></div></div>
+                  </div>
+                  <form class="chat-input">
+                    <div class="search-field"><label class="sr-only" for="libChatQ">Type a question</label><input id="libChatQ" placeholder="Ask me anything" autocomplete="off"><button type="submit" aria-label="Send" tabindex="-1"><i data-icon="search"></i></button></div>
+                    <button class="btn btn-primary" type="submit">Send</button>
+                  </form>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="lib-item">
+            <h3 class="t-card">Sticker pack card</h3>
+            <p>A sticker pack with a preview of the stickers. On Ask CODI the app buttons open the sticker dialog for that pack.</p>
+            <template class="lib-example" data-title="Sticker pack card">
+              <div class="grid grid-2">
+                <article class="card result result-img sticker-card"><span class="badge corner-tag">Sticker pack</span><div class="img-tile"><img src="assets/codi/pack-feels.png" alt="Nine CODI stickers, including CODI in sunglasses, on a treadmill and cheering"></div><div class="body"><h3 class="t-card">CODI feels it all</h3><p>CODI&rsquo;s biggest pack, with a sticker for every everyday mood.</p><div class="get-on"><div class="share-btns"><button type="button" class="share-btn lbl app-wa" data-pack="feels" data-app="WhatsApp"><i data-icon="whatsapp" data-size="16"></i>WhatsApp</button><button type="button" class="share-btn lbl app-tg" data-pack="feels" data-app="Telegram"><i data-icon="telegram" data-size="16"></i>Telegram</button></div></div></div></article>
+                <article class="card result result-img sticker-card"><span class="badge corner-tag">Sticker pack</span><div class="img-tile"><img src="assets/codi/pack-so-codi.png" alt="Nine CODI stickers, including CODI waving, with a light bulb idea and on a cloud"></div><div class="body"><h3 class="t-card">That&rsquo;s so CODI</h3><p>The starter pack. Say hello and show how you feel.</p><div class="get-on"><div class="share-btns"><button type="button" class="share-btn lbl app-wa" data-pack="so" data-app="WhatsApp"><i data-icon="whatsapp" data-size="16"></i>WhatsApp</button><button type="button" class="share-btn lbl app-tg" data-pack="so" data-app="Telegram"><i data-icon="telegram" data-size="16"></i>Telegram</button></div></div></div></article>
+              </div>
+            </template>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+<div id="shell-bottom"></div>
+<script src="js/icons.js?v=35"></script><script src="js/site.js?v=35"></script><script src="js/pages.js?v=35"></script><script src="js/library.js?v=35"></script>
+</body>
+</html>

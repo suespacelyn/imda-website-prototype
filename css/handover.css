@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Handover panel (PROTOTYPE ONLY)
+   A floating settings button that opens the handover guide for the build
+   vendor: templates, component sets, integration notes and QA support.
+   Not part of the production package. Remove the <link> and <script> tags
+   for handover.css and handover.js when integrating.
+   ========================================================================== */
+
+.ho-fab { position: fixed; right: 32px; bottom: 32px; z-index: 90; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1d1b2e; box-shadow: 0 8px 24px rgba(17, 12, 34, .28); color: #fff; cursor: pointer; transition: transform .15s, background .15s; }
+.ho-fab:hover { transform: translateY(-2px); background: #2c2945; }
+.ho-fab:focus-visible { outline: 2px solid var(--border-brand); outline-offset: 3px; }
+.ho-fab svg { width: 26px; height: 26px; color: #fff; }
+.ho-fab .ho-fab-lbl { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); padding: 6px 10px; border-radius: 8px; background: #1d1b2e; color: #fff; font: 600 13px/18px var(--font, 'Montserrat', sans-serif); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.ho-fab:hover .ho-fab-lbl, .ho-fab:focus-visible .ho-fab-lbl { opacity: 1; }
+
+.ho-scrim { position: fixed; inset: 0; z-index: 210; background: rgba(0, 0, 0, .5); display: grid; place-items: center; padding: 24px; }
+.ho-scrim[hidden] { display: none; }
+.ho { width: min(1040px, 100%); height: min(760px, calc(100vh - 48px)); background: #fff; border-radius: var(--r-lg); display: flex; flex-direction: column; overflow: hidden; animation: pop .2s ease-out; }
+.ho-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 28px 32px 0; }
+.ho-head h2 { font-size: 24px; line-height: 30px; font-weight: 700; }
+.ho-head p { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.ho-close { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border: 0; background: none; border-radius: 50%; cursor: pointer; color: var(--text-primary); }
+.ho-close:hover { background: var(--bg-subtle); }
+
+.ho-tabs { display: flex; gap: 8px; padding: 20px 32px 0; border-bottom: 1px solid var(--border-default); overflow-x: auto; }
+.ho-tab { flex: none; padding: 10px 16px; border: 0; border-bottom: 2px solid transparent; background: none; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+.ho-tab:hover { color: var(--text-primary); }
+.ho-tab[aria-selected="true"] { color: var(--text-brand, #6A1B9A); border-bottom-color: currentColor; }
+
+.ho-body { flex: 1; overflow-y: auto; padding: 28px 32px 32px; }
+.ho-intro { font-size: 16px; line-height: 24px; color: var(--text-secondary); margin-bottom: 24px; max-width: 760px; }
+.ho-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.ho-item { display: flex; gap: 16px; padding: 20px; border: 1px solid var(--border-default); border-radius: 16px; color: inherit; text-decoration: none; transition: border-color .15s, background .15s; }
+.ho-item:hover { border-color: var(--border-brand); background: var(--bg-subtle); }
+.ho-id { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--bg-subtle); font-weight: 700; font-size: 14px; color: var(--text-brand, #6A1B9A); }
+.ho-item h3 { font-size: 16px; line-height: 22px; font-weight: 700; }
+.ho-item p { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.ho-item .ho-file { display: block; margin-top: 8px; font: 500 12px/16px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-secondary); }
+.ho-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+/* Rendered Markdown */
+.ho-md { max-width: 800px; font-size: 15px; line-height: 24px; }
+.ho-md h1 { font-size: 24px; line-height: 30px; font-weight: 700; margin: 0 0 16px; }
+.ho-md h2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 32px 0 12px; }
+.ho-md h3 { font-size: 16px; line-height: 24px; font-weight: 700; margin: 24px 0 8px; }
+.ho-md p, .ho-md ul, .ho-md ol, .ho-md pre, .ho-md table { margin: 0 0 12px; }
+.ho-md ul, .ho-md ol { padding-left: 24px; }
+.ho-md li { margin-bottom: 4px; }
+.ho-md code { font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg-subtle); padding: 1px 6px; border-radius: 6px; }
+.ho-md pre { background: var(--bg-subtle); padding: 16px; border-radius: 12px; overflow-x: auto; }
+.ho-md pre code { padding: 0; background: none; }
+.ho-md table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; display: block; overflow-x: auto; }
+.ho-md th, .ho-md td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+.ho-md th { font-weight: 700; background: var(--bg-subtle); }
+.ho-md a { color: var(--text-brand, #6A1B9A); }
+.ho-err { color: var(--text-secondary); }
+
+@media (max-width: 767px) {
+  .ho-fab { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+  .ho-fab .ho-fab-lbl { display: none; }
+  .ho-scrim { padding: 0; }
+  .ho { height: 100%; border-radius: 0; }
+  .ho-head, .ho-tabs, .ho-body { padding-left: 20px; padding-right: 20px; }
+  .ho-grid { grid-template-columns: 1fr; }
+}
+
+@media print { .ho-fab, .ho-scrim { display: none !important; } }

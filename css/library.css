@@ -1,0 +1,60 @@
+/*
+ * IMDA front end: component library page (components.html only).
+ * Every class here starts with .lib- and is never used on site pages. Components keep their own styles from site.css and pages.css.
+ */
+
+/* Page layout */
+.lib-intro { padding-top: 56px; padding-bottom: 40px; }
+.lib-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; padding-bottom: 96px; }
+.lib-sections { display: flex; flex-direction: column; gap: 80px; min-width: 0; }
+.lib-section { display: flex; flex-direction: column; gap: 40px; min-width: 0; scroll-margin-top: 24px; }
+.lib-item { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lib-item > p { color: var(--text-secondary); font-size: 18px; line-height: 25px; }
+.lib-section p code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 20px; padding: 1px 6px; border-radius: 4px; background: var(--bg-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
+
+/* Preview panel */
+.lib-preview { position: relative; min-width: 0; background: #fff; border: 1px solid var(--border-default); border-radius: 16px; padding: 32px; }
+.lib-flush { padding: 0; overflow: hidden; }
+.lib-on-purple { background: var(--hero-purple); color: #fff; border-color: transparent; }
+.lib-on-blue { background: var(--hero-blue); color: #fff; border-color: transparent; }
+.lib-on-subtle { background: var(--bg-subtle); border-color: transparent; }
+
+/* Show HTML */
+.lib-code summary { display: inline-flex; align-items: center; padding: 6px 0; font-size: 16px; line-height: 20.8px; font-weight: 600; color: var(--text-brand); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; list-style: none; }
+.lib-code summary::-webkit-details-marker { display: none; }
+.lib-code pre { margin: 8px 0 0; max-height: 360px; overflow: auto; padding: 20px; background: var(--bg-subtle); border-radius: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 20px; white-space: pre; tab-size: 2; color: var(--text-primary); }
+
+/* Notes for parts that are not shown live */
+.lib-note { display: flex; flex-direction: column; gap: 8px; padding: 20px 24px; border-radius: 16px; background: var(--bg-section-tint); font-size: 16px; line-height: 22px; }
+.lib-attrs { display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 22px; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Fixed components shown inline. The wrapper takes them out of position: fixed. */
+.lib-static .dlg-scrim { position: relative; inset: auto; z-index: auto; overflow: visible; }
+.lib-static .toast { position: relative; left: auto; bottom: auto; transform: none; opacity: 1; pointer-events: auto; z-index: auto; display: inline-flex; }
+
+/* Fit wide components into the narrower preview column */
+.lib-preview .dlg-body { flex-wrap: wrap; }
+.lib-preview > .otp { position: static; max-width: 280px; }
+.lib-flush .hero { min-height: 480px; }
+.lib-flush .hero .wrap { padding-left: 40px; padding-right: 40px; }
+.lib-flush .hero-text, .lib-flush .hero-text.narrow { width: 54%; }
+.lib-flush .hero-art { width: 46%; right: -2%; }
+
+@media (max-width: 1099px) {
+  .lib-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .lib-preview > .otp { max-width: none; }
+}
+@media (max-width: 767px) {
+  .lib-intro { padding-top: 40px; padding-bottom: 24px; }
+  .lib-sections { gap: 56px; }
+  .lib-section { gap: 32px; }
+  .lib-preview { padding: 16px; }
+  .lib-flush { padding: 0; }
+  .lib-flush .hero { min-height: 0; }
+  .lib-flush .hero .wrap { padding-left: 20px; padding-right: 20px; }
+  .lib-flush .hero-text, .lib-flush .hero-text.narrow { width: 100%; }
+  .lib-flush .hero-art { width: 100%; right: 0; }
+  .lib-code pre { padding: 16px; }
+  .lib-note { padding: 16px; }
+}

@@ -1,0 +1,86 @@
+/* IMDA site tokens, taken from the Figma "IMDA site" variable collections and IMDA/* text styles. */
+:root {
+  /* Colour: background */
+  --bg-page: #ffffff;
+  --bg-subtle: #f2f2f2;
+  --bg-cool: #f3f4fc;
+  --bg-tint: #f0e4fa;
+  --bg-section-tint: #f8f2fc;
+  --bg-brand: #702f8a;
+  --bg-brand-hover: #5a2f71;
+  --bg-brand-strong: #4c2b5d;
+  --bg-footer: #2e2e3c;
+  --bg-masthead: #f0f0f0;
+  --bg-disabled: #f2f2f2;
+  --bg-destructive: #b3261e;
+  --bg-destructive-subtle: #fdecec;
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Colour: text */
+  --text-primary: #262626;
+  --text-heading: #000000;
+  --text-secondary: #676767;
+  --text-muted: #767676;
+  --text-brand: #702f8a;
+  --text-brand-strong: #5a2f71;
+  --text-inverse: #ffffff;
+  --text-masthead: #474747;
+  --text-masthead-link: #2f60ce;
+  --text-placeholder: #767676;
+  --text-disabled: #a4a4a4;
+  --text-destructive: #b3261e;
+
+  /* Colour: border */
+  --border-default: #c9c9c9;
+  --border-strong: #939393;
+  --border-subtle: #d9dada;
+  --border-brand: #702f8a;
+  --border-brand-subtle: #b47cd6;
+  --border-inverse: #ffffff;
+  --border-input: #cda8e3;
+  --border-focus: #4c2b5d;
+
+  /* Profile colours (sub-header bars and heroes) */
+  --profile-purple-tint: #f6f1f9;
+  --profile-purple-line: #c6acd0;
+  --profile-purple-banner: #61307b;
+  --profile-blue-tint: #eef4fc;
+  --profile-blue-line: #cfe0f5;
+  --profile-blue-banner: #1b4e9c;
+  --profile-teal-tint: #eaf5f2;
+  --profile-teal-line: #cce7e3;
+  --profile-teal-banner: #367a6a;
+
+  /* Hero gradients (UI/Hero banner themes) */
+  --hero-purple: linear-gradient(120deg, #4c2b5d 0%, #6a2c8c 40%, #7e2e8e 70%, #9e1b64 100%);
+  --hero-blue: linear-gradient(120deg, #102657 0%, #1b4e9c 55%, #2a71c6 100%);
+  --hero-teal: linear-gradient(120deg, #265149 0%, #367a6a 55%, #339e8e 100%);
+  --tile-bold: linear-gradient(135deg, #5a2f71 0%, #702f8a 50%, #9e1b64 100%);
+  --illus-bg: linear-gradient(135deg, #e6d5f7 0%, #ebddf8 50%, #f6dcef 100%);
+  --codi-grad: linear-gradient(120deg, #6a2c8e 0%, #8a2bb0 55%, #b0207e 100%);
+
+  /* Radius */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-card: 16px;
+  --r-lg: 24px;
+  --r-pill: 40px;
+  --r-full: 999px;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 120px;
+  --control-h: 48px;
+
+  /* Shadows */
+  --shadow-pop: 0 12px 32px rgba(26, 10, 41, 0.18);
+  --shadow-card: 0 3px 12px rgba(26, 10, 41, 0.08);
+  --shadow-codi: 0 8px 24px rgba(71, 33, 94, 0.28);
+
+  /* Type */
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (max-width: 1279px) { :root { --gutter: 48px; } }
+@media (max-width: 767px)  { :root { --gutter: 20px; } }

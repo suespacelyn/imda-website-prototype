@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask CODI | IMDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css?v=35"><link rel="stylesheet" href="css/site.css?v=35"><link rel="stylesheet" href="css/pages.css?v=35">
+<!-- PROTOTYPE ONLY: handover panel, remove in production -->
+<link rel="stylesheet" href="css/handover.css?v=35">
+</head>
+<body data-sub="">
+<div id="shell-top"></div>
+<main id="main">
+
+  <section class="hero" data-theme="purple">
+    <div class="wrap">
+      <div class="hero-text gap-18">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Ask CODI</span></nav>
+        <h1 class="t-display">Ask CODI</h1>
+        <p class="t-intro">Tap a topic and CODI takes you to the right page.</p>
+      </div>
+    </div>
+    <div class="hero-art" data-img="" data-mascot="assets/codi/mascot.png" role="img" aria-label="CODI, IMDA's robot mascot, winking and making a heart sign"></div>
+  </section>
+
+  <section class="chat" aria-label="Chat with CODI">
+    <div class="wrap">
+      <div class="chat-row">
+      <img class="chat-codi" src="assets/codi/mascot.png" alt="">
+      <div class="chat-panel">
+        <div class="stack gap-20" id="chatPanel" aria-live="polite"></div>
+        <form class="chat-input" id="chatForm">
+          <div class="search-field"><label class="sr-only" for="chatQ">Type a question</label><input id="chatQ" placeholder="Ask me anything" autocomplete="off"><button type="submit" aria-label="Send" tabindex="-1"><i data-icon="search"></i></button></div>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+      </div>
+      <p class="t-large c-secondary">Can't find what you need? <a class="c-brand" href="#todo">Send us a question</a> or <a class="c-brand" href="#chatQ">chat to CODI</a>.</p>
+    </div>
+  </section>
+
+  <section class="section stickers" aria-labelledby="stickersTitle">
+    <div class="wrap stack gap-32">
+      <div class="head"><h2 class="t-section" id="stickersTitle">Download CODI sticker packs</h2><p class="t-large c-secondary">Stick CODI right into your daily conversations! Bring your chats to life with more byte-sized fun through a wide range of CODI stickers.</p></div>
+      <div class="grid grid-3">
+        <article class="card result result-img sticker-card"><span class="badge corner-tag">Sticker pack</span><div class="img-tile"><img src="assets/codi/pack-feels.png" alt="Nine CODI stickers, including CODI in sunglasses, on a treadmill and cheering"></div><div class="body"><h3 class="t-card">CODI feels it all</h3><p>CODI&rsquo;s biggest pack, with a sticker for every everyday mood.</p><div class="get-on"><div class="share-btns"><button type="button" class="share-btn lbl app-wa" data-pack="feels" data-app="WhatsApp"><i data-icon="whatsapp" data-size="16"></i>WhatsApp</button><button type="button" class="share-btn lbl app-tg" data-pack="feels" data-app="Telegram"><i data-icon="telegram" data-size="16"></i>Telegram</button></div></div></div></article>
+        <article class="card result result-img sticker-card"><span class="badge corner-tag">Sticker pack</span><div class="img-tile"><img src="assets/codi/pack-so-codi.png" alt="Nine CODI stickers, including CODI waving, with a light bulb idea and on a cloud"></div><div class="body"><h3 class="t-card">That&rsquo;s so CODI</h3><p>The starter pack. Say hello and show how you feel.</p><div class="get-on"><div class="share-btns"><button type="button" class="share-btn lbl app-wa" data-pack="so" data-app="WhatsApp"><i data-icon="whatsapp" data-size="16"></i>WhatsApp</button><button type="button" class="share-btn lbl app-tg" data-pack="so" data-app="Telegram"><i data-icon="telegram" data-size="16"></i>Telegram</button></div></div></div></article>
+        <article class="card result result-img sticker-card"><span class="badge corner-tag">Sticker pack</span><div class="img-tile"><img src="assets/codi/pack-celebrate.png" alt="Nine festive CODI stickers, including New Year, Deepavali and holiday greetings"></div><div class="body"><h3 class="t-card">Celebrate with CODI</h3><p>Stickers for festive days, from the New Year to Deepavali.</p><div class="get-on"><div class="share-btns"><button type="button" class="share-btn lbl app-wa" data-pack="cel" data-app="WhatsApp"><i data-icon="whatsapp" data-size="16"></i>WhatsApp</button><button type="button" class="share-btn lbl app-tg" data-pack="cel" data-app="Telegram"><i data-icon="telegram" data-size="16"></i>Telegram</button></div></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="dlg-scrim" id="stickerDlg" hidden>
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="stickerDlgTitle">
+      <div class="dlg-head"><div><h2 class="t-subsection" id="stickerDlgTitle">CODI feels it all</h2><p class="c-secondary">Scan a code with your phone camera to add the stickers.</p></div><button class="dlg-close" type="button" aria-label="Close"><i data-icon="close" data-size="18"></i></button></div>
+      <div class="dlg-body"><div class="dlg-sheet-wrap"><img class="dlg-sheet" src="" alt=""></div><div class="dlg-codes"></div></div>
+      <div class="dlg-foot"><p>On your phone? Open the pack in the app.</p><div class="share-btns"><a class="share-btn lbl app-wa" href="#todo" data-open-app="WhatsApp"><i data-icon="whatsapp" data-size="16"></i>Open WhatsApp</a><a class="share-btn lbl app-tg" href="#todo" data-open-app="Telegram"><i data-icon="telegram" data-size="16"></i>Open Telegram</a></div></div>
+    </div>
+  </div>
+
+  <!-- Sticker pack data. INTEGRATION: rendered by the CMS from the Sticker pack content type. links = app deep links (add when IMDA confirms them). -->
+  <script type="application/json" id="stickerPacks">
+  {
+    "feels": { "name": "CODI feels it all", "sheet": "assets/codi/pack-feels.png", "links": {}, "groups": [
+      { "label": "Animated stickers", "codes": { "WhatsApp": "assets/codi/qr-feels-wa-animated.png", "Telegram": "assets/codi/qr-feels-tg-animated.png" } },
+      { "label": "Static stickers", "codes": { "WhatsApp": "assets/codi/qr-feels-wa-static.png", "Telegram": "assets/codi/qr-feels-tg-static.png" } } ] },
+    "so": { "name": "That\u2019s so CODI", "sheet": "assets/codi/pack-so-codi.png", "links": {}, "groups": [
+      { "label": "Stickers", "codes": { "WhatsApp": "assets/codi/qr-so-wa.png", "Telegram": "assets/codi/qr-so-tg.png" } } ] },
+    "cel": { "name": "Celebrate with CODI", "sheet": "assets/codi/pack-celebrate.png", "links": {}, "groups": [
+      { "label": "Stickers", "codes": { "WhatsApp": "assets/codi/qr-cel-wa.png", "Telegram": "assets/codi/qr-cel-tg.png" } } ] }
+  }
+  </script>
+</main>
+<div id="shell-bottom"></div>
+<script src="js/icons.js?v=35"></script><script src="js/site.js?v=35"></script><script src="js/pages.js?v=35"></script>
+<!-- PROTOTYPE ONLY: handover panel, remove in production -->
+<script src="js/handover.js?v=35"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programmes and grants | IMDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css?v=35"><link rel="stylesheet" href="css/site.css?v=35"><link rel="stylesheet" href="css/pages.css?v=35">
+<!-- PROTOTYPE ONLY: handover panel, remove in production -->
+<link rel="stylesheet" href="css/handover.css?v=35">
+</head>
+<body data-nav="grants" data-sub="Grants and funding|Programmes and grants">
+<div id="shell-top"></div>
+<main id="main">
+
+  <section class="hero hero-tall" data-theme="purple" data-theme-follow>
+    <div class="wrap">
+      <div class="hero-text narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="business.html" data-if-profile="business" hidden>For businesses</a><span data-if-profile="business" hidden>/</span><span aria-current="page"><span data-if-profile="business" hidden>Grants and funding</span><span data-if-profile="none public">Programmes and grants</span></span></nav>
+        <h1 class="t-display"><span data-if-profile="business" hidden>Grants and funding</span><span data-if-profile="none public">Programmes and grants</span></h1>
+        <div class="glass">
+          <p class="lbl">WHAT YOU CAN DO</p>
+          <ul>
+            <li><span class="tick"><i data-icon="check" data-size="14"></i></span><span data-if-profile="business" hidden>Find grants and programmes that fit your type of business and needs.</span><span data-if-profile="none public">Find support for companies, workers, students and the community.</span></li>
+            <li><span class="tick"><i data-icon="check" data-size="14"></i></span>See which ones are open now.</li>
+            <li><span class="tick"><i data-icon="check" data-size="14"></i></span>Support from other agencies, such as Enterprise Singapore, is listed too.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art" data-img="assets/img/4aadc8e6.jpg"></div>
+  </section>
+
+  <div class="wrap finder" id="finder">
+    <form class="search-field finder-search" role="search" id="finderSearch">
+      <label class="sr-only" for="finderQ">Search grants and programmes</label>
+      <input id="finderQ" type="search" placeholder='Search grants and programmes, such as "AI" or "e-invoicing"' autocomplete="off">
+      <button type="submit" aria-label="Search"><i data-icon="search" data-size="24"></i></button>
+    </form>
+    <aside class="checker" aria-labelledby="chkT">
+      <h2 class="t-subsection" id="chkT">Filter results</h2>
+      <button class="chk-toggle" type="button" aria-expanded="false" aria-controls="chkBody">Filter results<i data-icon="chevron-down" data-size="20"></i></button>
+      <div class="chk-body" id="chkBody">
+      <div class="chk-group-first">
+        <span class="t-field" id="sizeLbl"><span data-if-profile="business" hidden>Business type</span><span data-if-profile="none public">Who it is for</span></span>
+        <div class="select" id="sizeSel">
+          <button class="select-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sizeLbl"><span>Everyone</span><i data-icon="chevron-down" data-size="20"></i></button>
+          <div class="select-list" role="listbox">
+            <button type="button" role="option" aria-selected="true" data-value="all">Everyone</button><button type="button" role="option" data-value="startup">Start-up</button><button type="button" role="option" data-value="sme">SME</button><button type="button" role="option" data-value="mnc">Multinational corporation</button><button type="button" role="option" data-value="people">Individuals</button>
+          </div>
+        </div>
+      </div>
+      <div class="chk-group"><fieldset>
+        <legend class="t-field">Type of support</legend>
+        <label class="check"><input type="checkbox" name="support" value="grant"><span class="box"><i data-icon="check" data-size="12"></i></span>Grant</label>
+        <label class="check"><input type="checkbox" name="support" value="programme"><span class="box"><i data-icon="check" data-size="12"></i></span>Programme</label>
+        <label class="check"><input type="checkbox" name="support" value="solution"><span class="box"><i data-icon="check" data-size="12"></i></span>Digital solution</label>
+        <label class="check"><input type="checkbox" name="support" value="subsidy"><span class="box"><i data-icon="check" data-size="12"></i></span>Subsidy</label>
+        <label class="check"><input type="checkbox" name="support" value="cert"><span class="box"><i data-icon="check" data-size="12"></i></span>Certification</label>
+        <label class="check"><input type="checkbox" name="support" value="idp"><span class="box"><i data-icon="check" data-size="12"></i></span>Industry Digital Plan</label>
+      </fieldset></div>
+      <div class="chk-group"><fieldset>
+        <legend class="t-field">What do you need?</legend>
+        <label class="check"><input type="checkbox" name="need" value="digital"><span class="box"><i data-icon="check" data-size="12"></i></span>Go digital</label>
+        <label class="check"><input type="checkbox" name="need" value="ai"><span class="box"><i data-icon="check" data-size="12"></i></span>Use AI</label>
+        <label class="check"><input type="checkbox" name="need" value="train"><span class="box"><i data-icon="check" data-size="12"></i></span>Learn new skills</label>
+        <label class="check"><input type="checkbox" name="need" value="connect"><span class="box"><i data-icon="check" data-size="12"></i></span>Better connectivity</label>
+        <label class="check"><input type="checkbox" name="need" value="media"><span class="box"><i data-icon="check" data-size="12"></i></span>Media and content</label>
+      </fieldset></div>
+      <div class="chk-group">
+        <span class="t-field" id="indLbl">Industry</span>
+        <div class="select" id="industrySel">
+          <button class="select-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="indLbl"><span>All industries</span><i data-icon="chevron-down" data-size="20"></i></button>
+          <div class="select-list" role="listbox">
+            <button type="button" role="option" aria-selected="true" data-value="all">All industries</button>
+            <button type="button" role="option" data-value="built-environment">Built environment</button><button type="button" role="option" data-value="telecommunications">Telecommunications</button><button type="button" role="option" data-value="food-services">Food services</button><button type="button" role="option" data-value="professional-services">Professional services</button><button type="button" role="option" data-value="financial">Financial</button><button type="button" role="option" data-value="ict">ICT</button><button type="button" role="option" data-value="logistics">Logistics</button><button type="button" role="option" data-value="manufacturing">Manufacturing</button><button type="button" role="option" data-value="media">Media</button><button type="button" role="option" data-value="retail">Retail</button><button type="button" role="option" data-value="wholesale-trade">Wholesale trade</button><button type="button" role="option" data-value="others">Others</button>
+          </div>
+        </div>
+      </div>
+      <label class="switch"><input type="checkbox" id="openOnly" checked><span class="track"></span>Only show what is open</label>
+      <div><button class="btn btn-text flush" type="button" data-clear>Clear all</button></div>
+      </div>
+    </aside>
+
+    <div class="results-col">
+      <div class="results-head">
+        <h2 class="t-subsection" id="matchTitle" aria-live="polite">5 matches</h2>
+        <div class="select" id="sortSel">
+          <button class="select-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort results"><span>Most relevant</span><i data-icon="chevron-down" data-size="20"></i></button>
+          <div class="select-list" role="listbox">
+            <button role="option" aria-selected="true" data-value="rel">Most relevant</button>
+            <button role="option" data-value="az">A to Z</button>
+          </div>
+        </div>
+      </div>
+      <div class="chips active-chips" id="activeChips" aria-label="Active filters"></div>
+
+      <div class="grid" id="grantGrid">
+        <article class="card result result-img" data-needs="digital ai" data-open="yes" data-order="1" data-size="startup sme" data-support="solution" data-industry="all">
+          <img src="assets/img/70c045df.jpg" alt="" loading="lazy">
+          <div class="body">
+            <div class="badges"><span class="badge">Open now</span><span class="badge badge-outline">Digital solution</span></div>
+            <h3 class="t-card"><a class="card-link" href="#todo">GenAI Navigator</a></h3>
+            <p>Find generative AI tools that suit your business.</p>
+            <div class="facts"><span>Type: Digital solution</span><span>Part of: SMEs Go Digital</span></div>
+          </div>
+        </article>
+        <article class="card result result-img" data-needs="digital" data-open="yes" data-order="2" data-size="startup sme mnc" data-support="grant" data-industry="all">
+          <img src="assets/img/5d8132c8.jpg" alt="" loading="lazy">
+          <div class="body">
+            <div class="badges"><span class="badge">Open now</span><span class="badge badge-outline">Grant</span></div>
+            <h3 class="t-card"><a class="card-link" href="#todo">InvoiceNow Grants</a></h3>
+            <p>Support to start sending and receiving e-invoices.</p>
+            <div class="facts"><span>Type: Grant</span><span>Part of: Nationwide E-Invoicing</span></div>
+          </div>
+        </article>
+        <article class="card result result-img" data-needs="train digital" data-open="yes" data-order="3" data-size="startup sme mnc" data-support="programme" data-industry="all">
+          <img src="assets/img/141f10e6.jpg" alt="" loading="lazy">
+          <div class="body">
+            <div class="badges"><span class="badge">Open now</span><span class="badge badge-outline">Programme</span></div>
+            <h3 class="t-card"><a class="card-link" href="#todo">Company-Led Training Programme (CLT)</a></h3>
+            <p>Train new hires and your team for tech roles.</p>
+            <div class="facts"><span>Type: Programme</span><span>Part of: TechSkills Accelerator (TeSA)</span></div>
+          </div>
+        </article>
+        <article class="card result result-img" data-needs="connect digital" data-open="yes" data-order="4" data-size="startup sme mnc" data-support="programme" data-industry="telecommunications ict">
+          <img src="assets/img/08cb2550.jpg" alt="" loading="lazy">
+          <div class="body">
+            <div class="badges"><span class="badge">Open now</span><span class="badge badge-outline">Programme</span></div>
+            <h3 class="t-card"><a class="card-link" href="#todo">5G Grant</a></h3>
+            <p>Funding to try out and roll out 5G solutions.</p>
+            <div class="facts"><span>Type: Programme</span><span>Part of: 5G Innovation Programme</span></div>
+          </div>
+        </article>
+        <article class="card result result-img" data-needs="train" data-open="yes" data-order="5" data-size="people" data-support="programme" data-industry="all">
+          <img src="assets/img/bf1d8ad0.jpg" alt="" loading="lazy">
+          <div class="body">
+            <div class="badges"><span class="badge">Open now</span><span class="badge badge-outline">Programme</span></div>
+            <h3 class="t-card"><a class="card-link" href="#todo">TechSkills Accelerator (TeSA) courses</a></h3>
+            <p>Courses and career support to grow or switch into a tech role.</p>
+            <div class="facts"><span>Type: Programme</span><span>For: individuals</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="noMatch" hidden>Nothing matches your search and filters. Try other words or fewer filters, or clear all to see everything.</p>
+      <div><a class="btn btn-secondary" href="#todo">Show more results</a></div>
+
+      <h2 class="t-subsection mt-16">Run by other agencies</h2>
+      <div class="card agency">
+        <span class="tile"><i data-icon="building-2"></i></span>
+        <div class="txt"><p class="t-category">Enterprise Singapore</p><h3 class="t-card">EDGE Grant</h3><p>Funds pre-approved AI and digital solutions listed on SMEs Go Digital.</p></div>
+        <a class="ext-link" href="#todo">Go to Enterprise Singapore<i data-icon="external-link" data-size="20"></i></a>
+      </div>
+
+      <h2 class="t-subsection mt-16" id="closed">Recently closed</h2>
+      <div class="grid grid-2">
+        <article class="card result closed">
+          <span class="tile"><i data-icon="hand-coins"></i></span>
+          <div class="badges"><span class="badge badge-closed">Closed</span><span class="badge badge-outline">Grant</span></div>
+          <h3 class="t-card">Productivity Solutions Grant (PSG)</h3>
+          <p>Closed on 29 Sep 2026. Pre-approved solutions are now funded through the EDGE Grant.</p>
+          <div class="facts"><span>Type: Grant</span><span>Closed: 29 Sep 2026</span></div>
+          <a class="btn btn-secondary" href="#todo">See the EDGE Grant</a>
+        </article>
+      </div>
+    </div>
+  </div>
+
+</main>
+<div id="shell-bottom"></div>
+<script src="js/icons.js?v=35"></script><script src="js/site.js?v=35"></script><script src="js/pages.js?v=35"></script>
+<!-- PROTOTYPE ONLY: handover panel, remove in production -->
+<script src="js/handover.js?v=35"></script>
+</body>
+</html>
