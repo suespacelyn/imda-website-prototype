@@ -1,5 +1,6 @@
 /* IMDA icon set, exported from the Figma IMDA/Icon components (24px, 2px stroke, currentColor). */
 const ICON_PATHS = {
+  'rotate-cw': '<path d="M20 12A8 8 0 1 1 17.5 6.2L20 8.5M20 4V8.5H15.5"/>',
   'chevron-down': '<path d="M6 9L12 15L18 9"/>',
   'chevron-up': '<path d="M6 15L12 9L18 15"/>',
   'chevron-right': '<path d="M9 6L15 12L9 18"/>',

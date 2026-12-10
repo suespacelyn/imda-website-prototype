@@ -7,9 +7,9 @@
 <title>Ask CODI | IMDA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=38"><link rel="stylesheet" href="css/site.css?v=38"><link rel="stylesheet" href="css/pages.css?v=38">
+<link rel="stylesheet" href="css/tokens.css?v=39"><link rel="stylesheet" href="css/site.css?v=39"><link rel="stylesheet" href="css/widgets.css?v=39"><link rel="stylesheet" href="css/pages.css?v=39">
 <!-- PROTOTYPE ONLY: handover panel, remove in production -->
-<link rel="stylesheet" href="css/handover.css?v=38">
+<link rel="stylesheet" href="css/handover.css?v=39">
   <script defer src="https://t.contentsquare.net/uxa/ce09323861ff6.js"></script>
 </head>
 <body data-sub="">
@@ -21,25 +21,33 @@
       <div class="hero-text gap-18">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Ask CODI</span></nav>
         <h1 class="t-display">Ask CODI</h1>
-        <p class="t-intro">Tap a topic and CODI takes you to the right page.</p>
+        <p class="t-intro">Type a question or pick a topic, and CODI takes you to the right page.</p>
+        <div><button type="button" class="btn btn-secondary" data-codi-open>Chat with CODI</button></div>
       </div>
     </div>
     <div class="hero-art" data-img="" data-mascot="assets/codi/mascot.png" role="img" aria-label="CODI, IMDA's robot mascot, winking and making a heart sign"></div>
   </section>
 
-  <section class="chat" aria-label="Chat with CODI">
-    <div class="wrap">
-      <div class="chat-row">
-      <img class="chat-codi" src="assets/codi/mascot.png" alt="">
-      <div class="chat-panel">
-        <div class="stack gap-20" id="chatPanel" aria-live="polite"></div>
-        <form class="chat-input" id="chatForm">
-          <div class="search-field"><label class="sr-only" for="chatQ">Type a question</label><input id="chatQ" placeholder="Ask me anything" autocomplete="off"><button type="submit" aria-label="Send" tabindex="-1"><i data-icon="search"></i></button></div>
-          <button class="btn btn-primary" type="submit">Send</button>
-        </form>
+  <section class="section section-md" aria-labelledby="topicsTitle">
+    <div class="wrap stack gap-28">
+      <div class="head"><h2 class="t-section" id="topicsTitle">What can CODI help you with?</h2><p class="t-large c-secondary">Pick a topic to open the chat with an answer ready.</p></div>
+      <div class="codi-topics">
+        <div class="codi-group"><div class="head"><h3 class="t-subsection">For businesses</h3><p class="c-secondary">Funding, going digital, talent and licences.</p></div><div class="codi-opts">
+          <button type="button" class="codi-opt" data-codi-topic="business:0"><span>Find grants and funding</span><i data-icon="chevron-right" data-size="18"></i></button>
+          <button type="button" class="codi-opt" data-codi-topic="business:1"><span>Go digital and use AI</span><i data-icon="chevron-right" data-size="18"></i></button>
+          <button type="button" class="codi-opt" data-codi-topic="business:2"><span>Hire and train tech talent</span><i data-icon="chevron-right" data-size="18"></i></button>
+          <button type="button" class="codi-opt" data-codi-topic="business:3"><span>Apply for or renew a licence</span><i data-icon="chevron-right" data-size="18"></i></button>
+          <button type="button" class="codi-opt" data-codi-topic="business:4"><span>Partner with IMDA</span><i data-icon="chevron-right" data-size="18"></i></button>
+          <button type="button" class="codi-opt" data-codi-topic="business:5"><span>Get a trust mark or accreditation</span><i data-icon="chevron-right" data-size="18"></i></button>
+        </div></div>
+        <div class="codi-group"><div class="head"><h3 class="t-subsection">For everyone</h3><p class="c-secondary">Learning, careers and staying safe online.</p></div><div class="codi-opts">
+          <button type="button" class="codi-opt" data-codi-topic="everyone:0"><span>Learn AI for work</span><i data-icon="chevron-right" data-size="18"></i></button>
+          <button type="button" class="codi-opt" data-codi-topic="everyone:1"><span>Spot and stop scams</span><i data-icon="chevron-right" data-size="18"></i></button>
+          <button type="button" class="codi-opt" data-codi-topic="everyone:2"><span>Grow or switch into a tech career</span><i data-icon="chevron-right" data-size="18"></i></button>
+          <button type="button" class="codi-opt" data-codi-topic="everyone:3"><span>Help a parent or friend go digital</span><i data-icon="chevron-right" data-size="18"></i></button>
+        </div></div>
       </div>
-      </div>
-      <p class="t-large c-secondary">Can't find what you need? <a class="c-brand" href="#todo">Send us a question</a> or <a class="c-brand" href="#chatQ">chat to CODI</a>.</p>
+      <p class="c-secondary">CODI is on every page. Look for CODI at the bottom right of your screen.</p>
     </div>
   </section>
 
@@ -76,8 +84,8 @@
   </script>
 </main>
 <div id="shell-bottom"></div>
-<script src="js/icons.js?v=38"></script><script src="js/site.js?v=38"></script><script src="js/pages.js?v=38"></script>
+<script src="js/icons.js?v=39"></script><script src="js/site.js?v=39"></script><script src="js/widgets.js?v=39"></script><script src="js/pages.js?v=39"></script>
 <!-- PROTOTYPE ONLY: handover panel, remove in production -->
-<script src="js/handover.js?v=38"></script>
+<script src="js/handover.js?v=39"></script>
 </body>
 </html>

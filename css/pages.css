@@ -31,7 +31,7 @@
 .switch-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .switch-row p { color: var(--text-secondary); }
 .opt-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.opt-tags > span { font-size: 18px; line-height: 25px; color: var(--text-secondary); }
+.opt-tags > span { font-size: var(--fs-large); line-height: var(--lh-large); color: var(--text-secondary); }
 .intent.is-hidden { display: none; }
 .intent .fit { display: none; }
 
@@ -44,7 +44,7 @@
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .results-head .select { width: 240px; }
 .active-chips .chip { font-size: 16px; line-height: 20px; }
-.empty-note { padding: 28px; border: 1px dashed var(--border-default); border-radius: var(--r-card); color: var(--text-secondary); font-size: 18px; line-height: 25px; }
+.empty-note { padding: 28px; border: 1px dashed var(--border-default); border-radius: var(--r-card); color: var(--text-secondary); font-size: var(--fs-large); line-height: var(--lh-large); }
 .result[hidden] { display: none; }
 
 /* Learn AI and topic layouts */
@@ -59,7 +59,7 @@
 .in-short { display: flex; gap: 40px; padding: 32px 40px; background: var(--bg-subtle); border-radius: var(--r-lg); }
 .in-short > .t-category { flex-shrink: 0; }
 .in-short .pt { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.in-short .pt p { font-size: 18px; line-height: 25px; }
+.in-short .pt p { font-size: var(--fs-large); line-height: var(--lh-large); }
 .in-short .tile { margin-bottom: 6px; }
 .story-col { display: flex; flex-direction: column; }
 .story-col .chapter { padding-bottom: 72px; gap: 28px; }
@@ -69,11 +69,11 @@
 .tl-step .track i { width: 16px; height: 16px; border-radius: 50%; background: var(--bg-brand); flex-shrink: 0; }
 .tl-step .track s { flex: 1; height: 2px; background: var(--border-brand-subtle); text-decoration: none; }
 .tl-step:last-child .track s { display: none; }
-.tl-step p { font-size: 18px; line-height: 25px; }
+.tl-step p { font-size: var(--fs-large); line-height: var(--lh-large); }
 .biz-band { display: flex; gap: 32px; padding: 40px 32px 40px 40px; background: var(--bg-tint); border-radius: var(--r-lg); }
 .biz-band .txt { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .biz-band ul { display: flex; flex-direction: column; gap: 10px; }
-.biz-band li, .ticks li { display: flex; gap: 10px; font-size: 18px; line-height: 25px; }
+.biz-band li, .ticks li { display: flex; gap: 10px; font-size: var(--fs-large); line-height: var(--lh-large); }
 .biz-band li .ic, .ticks li .ic { color: var(--text-brand); }
 .ticks { display: flex; flex-direction: column; gap: 16px; }
 .biz-band .collage { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -143,30 +143,6 @@ mark { background: #f6dcef; color: inherit; border-radius: 2px; }
   .results-head .select { width: 100%; }
 }
 
-/* ---------- Ask CODI (template: Assistant) ---------- */
-.chat { padding: 40px 0 48px; }
-.chat .wrap { display: flex; flex-direction: column; gap: 20px; }
-.chat-row { display: flex; align-items: flex-end; gap: 8px; }
-.chat-codi { width: 300px; flex: none; display: block; }
-.chat-panel { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding: 32px; background: var(--bg-subtle); border-radius: var(--r-lg); min-height: 420px; }
-.chat-panel::before { content: ""; position: absolute; left: -18px; bottom: 130px; border: 14px solid transparent; border-right: 20px solid var(--bg-subtle); border-left: 0; }
-.msg-row { display: flex; align-items: flex-start; gap: 12px; }
-.msg-row.me { flex-direction: row-reverse; }
-.msg { max-width: 680px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 20px; background: #fff; border-radius: 16px; font-size: 18px; line-height: 25px; animation: pop .2s ease-out; }
-.msg.me { background: var(--bg-brand); color: #fff; padding: 14px 20px; }
-.msg .chips .chip { font-size: 16px; line-height: 20px; }
-.typing { display: inline-flex; flex-direction: row; gap: 4px; padding: 18px 20px; }
-.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-secondary); animation: blink 1s infinite; }
-.typing i:nth-child(2) { animation-delay: .15s; }
-.typing i:nth-child(3) { animation-delay: .3s; }
-.avatar { width: 44px; height: 44px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
-.avatar-codi { position: relative; background: var(--bg-tint); border: 2px solid #fff; }
-.avatar-codi img { position: absolute; width: 66px; max-width: none; left: -10px; top: 4px; }
-.avatar-you { background: var(--bg-brand); color: #fff; }
-.chat-input { display: flex; gap: 12px; align-items: center; }
-.chat-input .search-field { flex: 1; }
-.chat-input .btn { min-width: 160px; }
-
 /* Sticker packs (component set: Sticker pack card + Sticker download dialog) */
 .stickers { padding-top: 24px; padding-bottom: 96px; }
 .sticker-card { position: relative; padding: 12px 12px 0; }
@@ -185,21 +161,12 @@ mark { background: #f6dcef; color: inherit; border-radius: 2px; }
 .qr img { width: 128px; height: 128px; }
 .qr figcaption { display: flex; align-items: center; gap: 6px; font-size: 14px; }
 
-@media (max-width: 1099px) { .chat-codi { width: 200px; } }
 @media (max-width: 767px) {
-  .chat-row { flex-direction: column; align-items: center; gap: 0; }
-  .chat-codi { width: 180px; }
-  .chat-panel { width: 100%; padding: 16px; }
-  .chat-panel::before { left: 50%; bottom: auto; top: -18px; transform: translateX(-50%); border: 14px solid transparent; border-bottom: 20px solid var(--bg-subtle); border-top: 0; }
-  .avatar { width: 32px; height: 32px; }
-  .avatar-codi img { width: 48px; left: -8px; top: 2px; }
-  .chat-input { flex-direction: column; align-items: stretch; }
   .img-tile img { height: 220px; }
   .dlg-sheet-wrap { width: 100%; }
   .dlg-sheet { height: auto; }
   .dlg-codes { display: none; }
 }
-.chip.is-dim { opacity: .55; }
 
 /* Grants and funding: filter groups and search (template: Finder) */
 .checker .chk-group { display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 1px solid var(--border-default); }

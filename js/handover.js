@@ -21,7 +21,7 @@
     { id: 'T06', name: 'Advice page', file: 'use-ai-safely.html', also: 'go-digital.html, hire-and-train-talent.html, licences.html, partner-with-imda.html, trust-marks.html, tech-careers.html, spot-scams.html, help-someone-go-digital.html, get-connected.html, events.html', figma: '04.2, 02.3 to 02.7, 03.3 to 03.7', desc: 'Plain-language advice with question cards, photo result cards, an agency link and a feature panel. The five business and five public task pages use it too.' },
     { id: 'T07', name: 'FAQ', file: 'faq.html', figma: '04.0a', desc: 'Grouped questions with chips and expand all.' },
     { id: 'T08', name: 'Search results', file: 'search.html', figma: '01.5, 01.6', desc: 'Grouped results, filters and the no results state.' },
-    { id: 'T09', name: 'Assistant', file: 'ask-codi.html', figma: '01.8, 01.8a', desc: 'Ask CODI chat, sticker packs and the download dialog.' },
+    { id: 'T09', name: 'Assistant', file: 'ask-codi.html', figma: '01.8, 01.8a', desc: 'CODI topics that open the floating chat, sticker packs and the download dialog.' },
     { id: 'T10', name: 'Error page', file: '404.html', figma: '01.7', desc: 'Page not found with search and popular links.' }
   ];
 
@@ -35,7 +35,7 @@
     { id: 'C07', name: 'Help', desc: 'Help strip, Ask CODI button and the call to action card.' },
     { id: 'C08', name: 'Feedback', desc: 'Toast, no results state and empty notes.' },
     { id: 'C09', name: 'Dialog', desc: 'Modal dialog with focus trap, used for sticker downloads.' },
-    { id: 'C10', name: 'CODI and stickers', desc: 'Chat messages, avatars, typing dots and sticker pack cards.' }
+    { id: 'C10', name: 'CODI and stickers', desc: 'Floating CODI chat on VICA, Rate this service and sticker pack cards.' }
   ];
 
   var TABS = [

@@ -7,7 +7,7 @@
 <title>Components | IMDA front end</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=38"><link rel="stylesheet" href="css/site.css?v=38"><link rel="stylesheet" href="css/pages.css?v=38"><link rel="stylesheet" href="css/library.css?v=38">
+<link rel="stylesheet" href="css/tokens.css?v=39"><link rel="stylesheet" href="css/site.css?v=39"><link rel="stylesheet" href="css/widgets.css?v=39"><link rel="stylesheet" href="css/pages.css?v=39"><link rel="stylesheet" href="css/library.css?v=39">
   <script defer src="https://t.contentsquare.net/uxa/ce09323861ff6.js"></script>
 </head>
 <body data-nav="" data-sub="" data-help="off">
@@ -34,7 +34,7 @@
         <a href="#c07">Help</a>
         <a href="#c08">Feedback</a>
         <a href="#c09">Dialog</a>
-        <a href="#c10">CODI and stickers</a>
+        <a href="#c10">CODI, rating and stickers</a>
       </nav>
 
       <div class="lib-sections">
@@ -53,7 +53,7 @@
   ...
 &lt;/main&gt;
 &lt;div id="shell-bottom"&gt;&lt;/div&gt;
-&lt;script src="js/icons.js?v=38"&gt;&lt;/script&gt;&lt;script src="js/site.js?v=38"&gt;&lt;/script&gt;&lt;script src="js/pages.js?v=38"&gt;&lt;/script&gt;
+&lt;script src="js/icons.js?v=39"&gt;&lt;/script&gt;&lt;script src="js/site.js?v=39"&gt;&lt;/script&gt;&lt;script src="js/pages.js?v=39"&gt;&lt;/script&gt;
 &lt;/body&gt;</code></pre></details>
             <div class="lib-attrs">
               <p><code>data-nav</code> marks the current main menu item: grants, digital, licences, learning or aisg.</p>
@@ -583,7 +583,7 @@
 
           <div class="lib-item">
             <h3 class="t-card">Ask CODI button</h3>
-            <p>Gradient button with the bot icon that opens Ask CODI. Used in the site header (icon only under 1100px), the mobile menu and in-page actions. Text links to Ask CODI stay as plain links.</p>
+            <p>Gradient button with the bot icon that opens the CODI chat on the page you are on. Used in the site header (icon only under 1100px), the mobile menu and in-page actions. Text links to Ask CODI stay as plain links.</p>
             <template class="lib-example" data-title="Ask CODI button">
               <a class="btn-codi" href="ask-codi.html"><span class="orb"><i data-icon="bot" data-size="20"></i></span>Ask CODI</a>
             </template>
@@ -660,37 +660,36 @@
 
         <!-- 10 CODI and stickers -->
         <section class="lib-section" id="c10">
-          <div class="head"><p class="t-category">10</p><h2 class="t-section">CODI and stickers</h2><p class="t-large c-secondary">The chat with CODI and the sticker packs on Ask CODI.</p></div>
+          <div class="head"><p class="t-category">10</p><h2 class="t-section">CODI, rating and stickers</h2><p class="t-large c-secondary">The floating CODI chat, the rating panel and the sticker packs.</p></div>
 
           <div class="lib-item">
-            <h3 class="t-card">Chat messages</h3>
-            <p>CODI on the left, the person on the right, and three dots while CODI types. Picked chips are locked and the others are dimmed.</p>
-            <template class="lib-example" data-title="Chat messages" data-surface="subtle">
-              <div class="stack gap-20">
-                <div class="msg-row"><span class="avatar avatar-codi" aria-hidden="true"><img src="assets/codi/mascot.png" alt=""></span><div class="msg"><p>Hi, I am CODI. Who are you here for?</p><div class="chips"><button class="chip" data-i="0" disabled aria-pressed="true">For businesses</button><button class="chip is-dim" data-i="1" disabled aria-pressed="false">For everyone</button></div></div></div>
-                <div class="msg-row me"><span class="avatar avatar-you" aria-hidden="true"><i data-icon="user" data-size="22"></i></span><div class="msg me">For businesses</div></div>
-                <div class="msg-row"><span class="avatar avatar-codi" aria-hidden="true"><img src="assets/codi/mascot.png" alt=""></span><div class="msg"><p>IMDA grants and programmes are on one page, and you can see what is open now. Pre-approved AI solutions are funded through the EDGE Grant from Enterprise Singapore.</p><a class="btn btn-primary" href="find-a-grant.html">Go to Grants and funding</a></div></div>
-                <div class="msg-row"><span class="avatar avatar-codi" aria-hidden="true"><img src="assets/codi/mascot.png" alt=""></span><div class="msg typing"><i></i><i></i><i></i></div></div>
-              </div>
+            <h3 class="t-card">CODI chat window</h3>
+            <p>Floats at the bottom right of every page and fills the screen under 768px. It uses only what VICA, GovTech's chatbot platform, offers: text, quick replies, link buttons, restart, download and a new window.</p>
+            <template class="lib-example" data-title="CODI chat window, start">
+              <section class="codi is-static" aria-label="Ask CODI example">
+                <div class="codi-bar"><h2>Ask CODI</h2><div class="codi-tools"><button type="button" aria-label="Open chat in a new window"><i data-icon="external-link" data-size="20"></i></button><button type="button" aria-label="Minimise chat"><i data-icon="minus"></i></button></div></div>
+                <div class="codi-body"><div class="codi-log"><div class="codi-hi"><span class="codi-face"><img src="assets/codi/mascot.png" alt=""></span><h3>Hi, how can I help you today?</h3><p>I am CODI, IMDA&rsquo;s virtual assistant. Type a question, or pick who you are here for. I will never ask for your bank details or passwords.</p></div><div class="codi-opts"><button class="codi-opt" type="button"><span>For businesses</span><i data-icon="chevron-right" data-size="18"></i></button><button class="codi-opt" type="button"><span>For everyone</span><i data-icon="chevron-right" data-size="18"></i></button></div></div>
+                  <div class="codi-form"><input aria-label="Type a question" placeholder="Ask me anything"><button type="button" aria-label="Send"><i data-icon="arrow-up" data-size="20"></i></button></div>
+                  <div class="codi-foot"><button type="button" aria-label="Start again"><i data-icon="rotate-cw" data-size="20"></i></button><button type="button" aria-label="Download this chat"><i data-icon="download" data-size="20"></i></button><span class="by"><b>VICA</b>Powered by GovTech</span></div></div>
+              </section>
+            </template>
+            <template class="lib-example" data-title="CODI chat window, answer">
+              <section class="codi is-static" aria-label="Ask CODI example">
+                <div class="codi-bar"><h2>Ask CODI</h2><div class="codi-tools"><button type="button" aria-label="Open chat in a new window"><i data-icon="external-link" data-size="20"></i></button><button type="button" aria-label="Minimise chat"><i data-icon="minus"></i></button></div></div>
+                <div class="codi-body"><div class="codi-log"><div class="msg me">Learn AI for work</div><div class="msg"><p>Find a short AI course that fits your time and job, and learn how to use AI tools safely.</p><a class="btn btn-primary" href="learn-ai.html">Go to Learn AI</a></div><div class="msg typing"><i></i><i></i><i></i></div></div>
+                  <div class="codi-form"><input aria-label="Type a question" placeholder="Ask me anything"><button type="button" aria-label="Send"><i data-icon="arrow-up" data-size="20"></i></button></div>
+                  <div class="codi-foot"><button type="button" aria-label="Start again"><i data-icon="rotate-cw" data-size="20"></i></button><button type="button" aria-label="Download this chat"><i data-icon="download" data-size="20"></i></button><span class="by"><b>VICA</b>Powered by GovTech</span></div></div>
+              </section>
             </template>
           </div>
 
           <div class="lib-item">
-            <h3 class="t-card">Chat panel with mascot</h3>
-            <p>CODI stands beside the chat panel and the panel points at CODI. Under 768px CODI sits on top.</p>
-            <template class="lib-example" data-title="Chat panel with mascot">
-              <div class="chat-row">
-                <img class="chat-codi" src="assets/codi/mascot.png" alt="">
-                <div class="chat-panel">
-                  <div class="stack gap-20" aria-live="polite">
-                    <div class="msg-row"><span class="avatar avatar-codi" aria-hidden="true"><img src="assets/codi/mascot.png" alt=""></span><div class="msg"><p>Hi, I am CODI. Who are you here for?</p><div class="chips"><button class="chip" data-i="0">For businesses</button><button class="chip" data-i="1">For everyone</button></div></div></div>
-                  </div>
-                  <form class="chat-input">
-                    <div class="search-field"><label class="sr-only" for="libChatQ">Type a question</label><input id="libChatQ" placeholder="Ask me anything" autocomplete="off"><button type="submit" aria-label="Send" tabindex="-1"><i data-icon="search"></i></button></div>
-                    <button class="btn btn-primary" type="submit">Send</button>
-                  </form>
-                </div>
-              </div>
+            <h3 class="t-card">Rate this service</h3>
+            <p>A tab on the right edge of every page opens a 1 to 6 score. The comment box shows after a score is picked. Under 768px the tab becomes a button above the footer.</p>
+            <template class="lib-example" data-title="Rate this service">
+              <section class="rate is-static" aria-label="Rate this service example"><div class="rate-head"><h2>How was your experience with this website?</h2><button type="button" aria-label="Close"><i data-icon="close" data-size="20"></i></button></div>
+                <div class="rate-scale"><label><input type="radio" name="libScore" value="1">1</label><label><input type="radio" name="libScore" value="2">2</label><label><input type="radio" name="libScore" value="3">3</label><label><input type="radio" name="libScore" value="4">4</label><label><input type="radio" name="libScore" value="5" checked>5</label><label><input type="radio" name="libScore" value="6">6</label></div><div class="rate-ends"><span>Not satisfied</span><span>Very satisfied</span></div>
+                <div class="rate-more"><label for="libRate">What can we do better? (optional)</label><textarea id="libRate"></textarea><p>Please leave out personal details.</p><button class="btn btn-primary" type="button">Send feedback</button></div></section>
             </template>
           </div>
 
@@ -712,6 +711,6 @@
 
 </main>
 <div id="shell-bottom"></div>
-<script src="js/icons.js?v=38"></script><script src="js/site.js?v=38"></script><script src="js/pages.js?v=38"></script><script src="js/library.js?v=38"></script>
+<script src="js/icons.js?v=39"></script><script src="js/site.js?v=39"></script><script src="js/widgets.js?v=39"></script><script src="js/pages.js?v=39"></script><script src="js/library.js?v=39"></script>
 </body>
 </html>

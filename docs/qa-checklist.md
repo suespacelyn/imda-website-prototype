@@ -164,9 +164,9 @@ Run these on every template at every viewport.
 
 ### T09 Assistant
 
-- CODI's first question appears, and choosing a chip locks the choice and moves on.
+- Each topic opens the floating chat with that topic answered, and the link goes to the right page.
 - Choosing "For businesses" or "For everyone" updates the sub-header profile.
-- A typed question gets an answer from the CODI API, with the typing indicator while waiting.
+- A typed question gets an answer from the VICA chat, with the typing indicator while waiting.
 - When the API fails or has no answer, the fallback message and "Pick a topic" chip show.
 - Messages, avatars and links match the design.
 - Sticker buttons open the dialog with the right pack name, sheet image and QR codes. The QR code for the chosen app is outlined.

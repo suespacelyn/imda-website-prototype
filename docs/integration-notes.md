@@ -148,10 +148,10 @@ Points to decide:
 
 ### CODI
 
-- Where: `pages.js`, the `#chatPanel` block, marked `PROTOTYPE ONLY`.
+- Where: the CODI block in `widgets.js`, on every page. `TASKS` is marked `PROTOTYPE ONLY`.
 - What the prototype does: `TASKS` holds scripted answers and a keyword matcher picks one for typed questions. A short delay fakes the typing indicator.
-- To do: replace the answers with responses from the CODI API. Keep `row()`, `add()` and `bot()` and the `msg-row` and `msg` markup so the chat looks the same. Show the typing indicator while waiting for the API, and show the "I am not sure yet" fallback with the "Pick a topic" chip when the API fails or has no answer.
-- Keep: the first question that sets the profile through `window.imdaSetProfile`, and the chip lock behaviour.
+- To do: CODI runs on VICA, the GovTech chatbot platform. Load the VICA web chat script and set its theme, greeting and quick replies to match `.codi` in `widgets.css`. If VICA cannot take a style, keep its default and do not overlay custom UI. Set up answers as text with a link button to the right page.
+- Keep: the two first choices (For businesses, For everyone), the link button in each answer, and See other topics.
 - Answers are inserted as HTML. API responses must be sanitised, or better, returned as structured data (text, links, chips) that the front end builds into markup. See the security notes.
 
 ### Sticker packs
@@ -195,7 +195,8 @@ Points to decide:
 | --- | --- | --- |
 | Site search | Header, Home, search page, 404 | Search results page or API (`GET`, field `q`) |
 | FAQ search | FAQ | None in the browser. Search API if the FAQ moves to server search |
-| Chat input `#chatForm` | Ask CODI | CODI API |
+| Chat input `.codi-form` | Every page | VICA |
+| Rate this service `#rate` | Every page | Analytics: page address, score 1 to 6, comment |
 | Send us a question | Help strip, Ask CODI, FAQ answers | A form page and endpoint. Not built in this package, linked as `#todo` |
 | Talk to a person | Help strip | Contact options page. Not built, linked as `#todo` |
 | Sign up for updates | Mentioned in an FAQ answer | Not built |
@@ -217,7 +218,7 @@ Points to decide:
 | Toasts for social share and download in the `data-share` handler | `site.js` | Real share URLs and files |
 | Hard-coded "Last updated" date | `site.js` | Page last modified date |
 | Keyword routing, `show()` and the "AI courses" default query | `pages.js` | Search engine or API |
-| `TASKS`, the keyword matcher and the typing delay | `pages.js` | CODI API |
+| `TASKS`, the keyword matcher and the typing delay | `widgets.js` | VICA |
 | `#todo` fallback for sticker deep links | `pages.js` | Deep links from the CMS |
 | Handover panel and its tags | `handover.css`, `handover.js`, every page | Prototype only |
 
@@ -292,7 +293,6 @@ Known gaps to close during integration:
 - Main menu: the current item has the `is-current` class but no `aria-current`.
 - Reduced motion does not stop the `pop` and `blink` keyframe animations, or the smooth scroll in the chat.
 - Guide and search type filters do not announce how many results are left.
-- Ask CODI: the search icon button inside the chat field has `tabindex="-1"` next to a second Send button. Two submit buttons for one field can confuse screen reader users. Consider keeping only the Send button.
 
 ## Performance
 
@@ -323,7 +323,7 @@ There is no analytics code in the build. These are the useful moments to track, 
 | Accordion opened | Click on `.acc-head` that sets `aria-expanded="true"` |
 | Share or download | Click on `[data-share]` (value is the channel) |
 | Sticker pack opened | Click on `[data-pack]` (with `data-app`) |
-| CODI topic chosen, question typed, fallback shown | Inside the chat block in `pages.js` |
+| CODI topic chosen, question typed, fallback shown | Inside the CODI block in `widgets.js` |
 | Help strip link used | Click inside `#get-help` |
 
 Do not send typed search or chat text to analytics until IMDA has agreed how to handle personal data in free text.
@@ -333,7 +333,7 @@ Do not send typed search or chat text to analytics until IMDA has agreed how to 
 - Escape all CMS content when rendering templates on the server. Only rich text fields should output HTML, and they should go through the CMS sanitiser.
 - `pages.js` has an `esc()` helper. It is used for the FAQ highlight and for text the visitor types into the chat. Use it, or `textContent`, for any data added in the browser.
 - Places that use `innerHTML` and need care once data comes from outside the code:
-  - `bot()` and `add()` in the chat insert HTML. CODI API answers must be sanitised or built from structured data.
+  - `bot()` and `add()` in the chat insert HTML. VICA answers must be sanitised or built from structured data.
   - The sticker dialog builds markup from the pack JSON (name, group label, image paths) without escaping. Escape these values, or make sure the CMS only allows plain text and asset paths.
   - `headerHTML()`, `footerHTML()` and `renderProfile()` insert menu labels and links. Escape them if the script keeps building the shell from CMS data.
 - The search query is written with `value` and `textContent`, which is safe. Keep it that way.
@@ -350,7 +350,7 @@ Do not send typed search or chat text to analytics until IMDA has agreed how to 
 5. Build the templates in this order, as each reuses the last: T10 Error page, T01 Home, T02 Audience hub, T07 FAQ, T06 Advice page, T05 Guide page, T04 Topic explainer, T03 Finder, T08 Search results, T09 Assistant.
 6. Connect the Grant or programme content to the Finder with `data-size`, `data-support`, `data-industry`, `data-needs`, `data-open` and `data-order`.
 7. Connect site search and replace the prototype routing in `pages.js`.
-8. Connect the CODI API and replace `TASKS` and the matcher.
+8. Connect the VICA and replace `TASKS` and the matcher.
 9. Render the sticker pack JSON from the CMS and add the deep links.
 10. Replace every `#todo` link, set real share URLs and file downloads, then remove the `#todo` handler and the toasts for share and download.
 11. Remove the handover panel files and tags, and keep `components.html` off the public site.

@@ -88,9 +88,10 @@
     <a class="skip" href="#main">Skip to main content</a>
     <!-- PROTOTYPE ONLY: concept notice, remove in production -->
     <div class="concept-bar" role="note">Concept prototype for a proposal. Not the official IMDA website.</div>
+    ${body.hasAttribute('data-advisory') ? `<div class="advisory" id="advisory" role="note" aria-label="Advisory"><div class="wrap">${icon('alert', 20)}<p><b>Advisory.</b> Government officials will never ask you to transfer money or share bank details over the phone. If in doubt, call the ScamShield Helpline at <a href="tel:1799">1799</a>.</p><button type="button" aria-label="Close advisory">${icon('close', 18)}</button></div></div>` : ''}
     <div class="masthead"><div class="wrap">
       <span>A Singapore Government Agency Website</span><a class="how" href="${TODO}">How to identify</a>
-      <span class="corp"><a href="${TODO}">About IMDA</a><a href="${TODO}">News and events</a></span>
+      <span class="corp"><a href="${PAGES.scams}">ScamShield Helpline: 1799</a><a href="${TODO}">About IMDA</a><a href="${TODO}">News and events</a></span>
     </div></div>
     <header class="site-header"><div class="wrap">
       <a class="logo" href="${PAGES.home}" aria-label="IMDA home"><img src="assets/logo.svg" alt="IMDA"></a>
@@ -143,14 +144,15 @@
       <div class="grid grid-4">${HELP.map(([ic, t, d, l, h]) => `
         <div class="help-way"><span class="tile">${icon(ic, 24)}</span><h3 class="t-small">${t}</h3><p>${d}</p><a class="btn btn-text" href="${h}">${l}</a></div>`).join('')}
       </div></div></div></section>`;
-    const col = (h, links) => `<div class="foot-col"><h2>${h}</h2>${links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</div>`;
+    const col = (h, links) => `<div class="foot-col"><h2>${h}</h2>${links.map(([t, u]) => `<a href="${u}"${u === '#rate' ? ' data-rate-open' : ''}>${t}</a>`).join('')}</div>`;
     return `${help}
+    <div class="rate-inline"><button type="button" class="btn btn-secondary" data-rate-open>Rate this service</button></div>
     <footer class="site-footer"><div class="wrap">
       <div class="foot-cols">
         <div class="foot-col"><img class="foot-logo" src="assets/logo-white.svg" alt="IMDA"><p class="foot-key">Architects of Singapore's Digital Future</p><a href="${TODO}">About IMDA</a><a href="${TODO}">Careers at IMDA</a><a href="${TODO}">News and events</a><a href="${TODO}">Research and statistics</a></div>
         ${col('For businesses', [['Grants and funding', PAGES.grant], ['Go digital', PAGES.digital], ['Licences', PAGES.licences], ['Partner with IMDA', PAGES.partner]])}
         ${col('For the public', [['Learn AI', PAGES.learnai], ['Spot scams', PAGES.scams], ['Get connected', PAGES.connected], ['Tech careers', PAGES.careers]])}
-        ${col('Get help', [['Ask CODI', PAGES.codi], ['Contact us', TODO], ['FAQs', PAGES.faq], ['Feedback', TODO]])}
+        ${col('Get help', [['Ask CODI', PAGES.codi], ['Contact us', TODO], ['FAQs', PAGES.faq], ['Rate this service', '#rate']])}
       </div>
       <div class="foot-legal"><a href="${TODO}">Report vulnerability</a><a href="${TODO}">Privacy statement</a><a href="${TODO}">Terms of use</a><a href="${TODO}">Sitemap</a><span class="updated">Last updated 4 December 2026</span></div>
     </div></footer>

@@ -436,7 +436,7 @@ Accessibility: the head is a real button with `aria-expanded`. The body must fol
 - Figma: UI/CODI launcher, Size=Compact.
 - Gradient pill with the bot icon. Used in the site header, the mobile menu and in-page Ask CODI actions (AI in Singapore hero and call to action card, Use AI safely hero). Help strip and footer links to Ask CODI stay as text links.
 - Under 1100px the header button shows the icon only and keeps `aria-label="Ask CODI"`.
-- There is no floating launcher. The header button is the one route to Ask CODI on every page.
+- Every Ask CODI button opens the floating chat on the page the visitor is on (`widgets.js`). Without JavaScript it links to `ask-codi.html`.
 
 ### CODI call to action
 
@@ -491,21 +491,22 @@ Accessibility: `role="dialog"`, `aria-modal="true"` and `aria-labelledby` pointi
 
 ## C10 CODI and stickers
 
-### Chat
+### CODI chat window (UI/CODI chat)
 
-- Classes: `chat`, `chat-row`, `chat-codi`, `chat-panel`, `msg-row`, `msg`, `typing`, `avatar`, `avatar-codi`, `avatar-you`, `chat-input`
-- Variants: `msg-row me` and `msg me` for the visitor's messages. `msg typing` for the typing dots.
-- Behaviour (`pages.js`): CODI asks who the visitor is here for, then which task, using chip buttons. Chosen chips are locked (`disabled`, `aria-pressed`, `is-dim` on the others). Choosing "For businesses" or "For everyone" also sets the profile. Typed questions go through a keyword matcher in the prototype. Helpers `row()`, `add()` and `bot()` build the messages.
+- Classes: `codi-fab` (round button, bottom right), `codi`, `codi-bar`, `codi-body`, `codi-log`, `codi-hi`, `codi-opts`, `codi-opt`, `msg`, `msg me`, `msg typing`, `codi-form`, `codi-foot`
+- Files: `css/widgets.css` and `js/widgets.js`, loaded on every page.
+- Layout follows the current VICA window: 400px wide and up to 660px tall on desktop, full screen under 768px.
+- Uses only what a VICA window offers: text, quick replies, link buttons, restart, download and open in a new window. No page content depends on the chat.
+- Any element with `data-codi-open` opens the chat. `data-codi-topic="business:0"` opens it with that topic answered. The number is the position in `TASKS`.
 
-```
-<div class="chat-panel">
-  <div class="stack gap-20" id="chatPanel" aria-live="polite"></div>
-  <form class="chat-input" id="chatForm">
-    <div class="search-field"><label class="sr-only" for="chatQ">Type a question</label><input id="chatQ" placeholder="Ask me anything" autocomplete="off"><button type="submit" aria-label="Send" tabindex="-1"><i data-icon="search"></i></button></div>
-    <button class="btn btn-primary" type="submit">Send</button>
-  </form>
-</div>
-```
+### Rate this service (UI/Rate this service)
+
+- Classes: `rate-tab`, `rate`, `rate-scale`, `rate-ends`, `rate-more`, `rate-inline`
+- A tab on the right edge opens a 1 to 6 score. The comment box shows after a score is picked. Under 768px a button above the footer replaces the tab. Any element with `data-rate-open` opens it, including the footer link.
+
+### Advisory bar (UI/Advisory)
+
+- Class: `advisory`. Shows above the masthead on pages with `body[data-advisory]` (Home). Closing it hides it for the rest of the visit.
 
 ### Sticker pack card (IMDA/Sticker pack card)
 

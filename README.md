@@ -7,8 +7,8 @@ It is the front-end part of the handover package. The build vendor takes this co
 ## What is in the package
 
 - 16 HTML pages that show the 10 templates with real content
-- Three style sheets: design tokens, shared components and template layouts
-- Three scripts: icons, the shared site shell and behaviours, and page behaviours
+- Four style sheets: design tokens, shared components, floating widgets and template layouts
+- Four scripts: icons, the shared site shell, floating widgets and page behaviours
 - Images, illustrations and CODI assets
 - Documentation in the `docs` folder
 
@@ -49,13 +49,15 @@ prototype/
   css/
     tokens.css          Design tokens (colour, radius, layout, shadow, type)
     site.css            Base, layout, site shell and shared components
+    widgets.css         CODI chat, Rate this service and the advisory bar
     pages.css           Layouts used by one or two templates
     library.css         Component library page only
     handover.css        Handover panel (gear button, bottom right), prototype only
   js/
     icons.js            Icon set and the icon() and hydrateIcons() helpers
     site.js             Site shell markup and shared component behaviours
-    pages.js            Page behaviours (finder, filters, FAQ search, search, CODI, sticker dialog)
+    pages.js            Page behaviours (finder, filters, FAQ search, search, sticker dialog)
+    widgets.js          CODI chat, Rate this service and the advisory bar, on every page
     library.js          Component library page only
     handover.js         Handover panel, prototype only
   assets/
@@ -81,7 +83,7 @@ prototype/
 - Montserrat, loaded from Google Fonts.
 - No build step and no dependencies.
 
-Scripts must load in this order at the end of the body: `icons.js`, `site.js`, `pages.js`.
+Scripts must load in this order at the end of the body: `icons.js`, `site.js`, `widgets.js`, `pages.js`.
 
 ## Browser support
 
@@ -110,7 +112,7 @@ Links to pages that are not part of this build use `href="#todo"`. Clicking one 
 
 ### Cache-busting query
 
-Every style sheet and script is linked with a version query, for example `css/site.css?v=37`. The number is raised whenever the files change so browsers fetch the new copy. The current version is `v=37`. In production, replace this with hashed file names from the vendor's asset pipeline.
+Every style sheet and script is linked with a version query, for example `css/site.css?v=39`. The number is raised whenever the files change so browsers fetch the new copy. The current version is `v=39`. In production, replace this with hashed file names from the vendor's asset pipeline.
 
 ### Page settings on the body tag
 
@@ -162,3 +164,7 @@ The handover panel (`css/handover.css`, `js/handover.js`, and the tags marked `P
 - [Components](docs/components.md): the 10 component sets, with markup, states, behaviour and accessibility notes. See them live at `components.html`
 - [Integration notes](docs/integration-notes.md): what the build vendor needs to connect, replace and keep
 - [QA checklist](docs/qa-checklist.md): the post-integration QA round, with checklists and sign-off
+
+## Text sizes
+
+The standard scale is set in `css/tokens.css`: 16px body text and 28px section headings, in line with other Singapore government sites. Browser zoom works on every page. Pages made for seniors and the people who help them use a larger scale with `class="text-large"` on `<html>`. Help someone go digital uses it.

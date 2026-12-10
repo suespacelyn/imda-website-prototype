@@ -6,11 +6,11 @@
    for handover.css and handover.js when integrating.
    ========================================================================== */
 
-.ho-fab { position: fixed; right: 32px; bottom: 32px; z-index: 90; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1d1b2e; box-shadow: 0 8px 24px rgba(17, 12, 34, .28); color: #fff; cursor: pointer; transition: transform .15s, background .15s; }
+.ho-fab { position: fixed; left: 24px; bottom: 24px; z-index: 90; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1d1b2e; box-shadow: 0 8px 24px rgba(17, 12, 34, .28); color: #fff; cursor: pointer; transition: transform .15s, background .15s; }
 .ho-fab:hover { transform: translateY(-2px); background: #2c2945; }
 .ho-fab:focus-visible { outline: 2px solid var(--border-brand); outline-offset: 3px; }
 .ho-fab svg { width: 26px; height: 26px; color: #fff; }
-.ho-fab .ho-fab-lbl { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); padding: 6px 10px; border-radius: 8px; background: #1d1b2e; color: #fff; font: 600 13px/18px var(--font, 'Montserrat', sans-serif); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.ho-fab .ho-fab-lbl { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); padding: 6px 10px; border-radius: 8px; background: #1d1b2e; color: #fff; font: 600 13px/18px var(--font, 'Montserrat', sans-serif); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .ho-fab:hover .ho-fab-lbl, .ho-fab:focus-visible .ho-fab-lbl { opacity: 1; }
 
 .ho-scrim { position: fixed; inset: 0; z-index: 210; background: rgba(0, 0, 0, .5); display: grid; place-items: center; padding: 24px; }

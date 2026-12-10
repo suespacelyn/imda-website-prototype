@@ -84,3 +84,66 @@
 
 @media (max-width: 1279px) { :root { --gutter: 48px; } }
 @media (max-width: 767px)  { :root { --gutter: 20px; } }
+
+/* ---------- Type scale ----------
+   Standard scale, in line with other Singapore government sites: 16px body, 28px section headings.
+   Visitors can still enlarge any page with browser zoom. */
+:root {
+  --fs-display: 48px; --lh-display: 58px;
+  --fs-section: 28px; --lh-section: 34px;
+  --fs-content: 24px; --lh-content: 31px;
+  --fs-card-lg: 22px; --lh-card-lg: 30px;
+  --fs-subsection: 20px; --lh-subsection: 28px;
+  --fs-card: 18px; --lh-card: 24px;
+  --fs-story: 18px; --lh-story: 24px;
+  --fs-small: 16px; --lh-small: 22px;
+  --fs-intro: 18px; --lh-intro: 28px;
+  --fs-lead: 18px; --lh-lead: 26px;
+  --fs-large: 16px; --lh-large: 24px;
+  --fs-control: 16px; --lh-control: 22px;
+}
+/* Larger scale: pages made for seniors and the people who help them. Set class="text-large" on <html>. */
+:root.text-large {
+  --fs-display: 64px; --lh-display: 77px;
+  --fs-section: 36px; --lh-section: 43px;
+  --fs-content: 30px; --lh-content: 39px;
+  --fs-card-lg: 28px; --lh-card-lg: 39px;
+  --fs-subsection: 24px; --lh-subsection: 34px;
+  --fs-card: 20px; --lh-card: 24px;
+  --fs-story: 19px; --lh-story: 26px;
+  --fs-small: 18px; --lh-small: 22px;
+  --fs-intro: 24px; --lh-intro: 32px;
+  --fs-lead: 22px; --lh-lead: 31px;
+  --fs-large: 18px; --lh-large: 25px;
+  --fs-control: 18px; --lh-control: 23px;
+}
+@media (max-width: 767px) {
+:root {
+  --fs-display: 32px; --lh-display: 40px;
+  --fs-section: 24px; --lh-section: 30px;
+  --fs-content: 22px; --lh-content: 29px;
+  --fs-card-lg: 20px; --lh-card-lg: 28px;
+  --fs-subsection: 20px; --lh-subsection: 28px;
+  --fs-card: 18px; --lh-card: 24px;
+  --fs-story: 18px; --lh-story: 24px;
+  --fs-small: 16px; --lh-small: 22px;
+  --fs-intro: 18px; --lh-intro: 26px;
+  --fs-lead: 18px; --lh-lead: 26px;
+  --fs-large: 16px; --lh-large: 24px;
+  --fs-control: 16px; --lh-control: 22px;
+}
+:root.text-large {
+  --fs-display: 38px; --lh-display: 46px;
+  --fs-section: 28px; --lh-section: 34px;
+  --fs-content: 24px; --lh-content: 31px;
+  --fs-card-lg: 24px; --lh-card-lg: 32px;
+  --fs-subsection: 21px; --lh-subsection: 29px;
+  --fs-card: 20px; --lh-card: 24px;
+  --fs-story: 19px; --lh-story: 26px;
+  --fs-small: 18px; --lh-small: 22px;
+  --fs-intro: 19px; --lh-intro: 26px;
+  --fs-lead: 22px; --lh-lead: 31px;
+  --fs-large: 18px; --lh-large: 25px;
+  --fs-control: 18px; --lh-control: 23px;
+}
+}

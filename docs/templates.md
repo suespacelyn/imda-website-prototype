@@ -445,13 +445,13 @@ Uses FAQ item (above) and FAQ topic:
 
 - File: `ask-codi.html`
 - Figma frames: 01.8, 01.8a
-- Purpose: the Ask CODI page. A guided chat that takes people to the right page, and CODI sticker packs to download.
+- Purpose: the Ask CODI page. Topics that open the floating CODI chat with an answer ready, and CODI sticker packs to download.
 
 ### Structure
 
 - Site shell (C01).
 - Hero (C02), purple theme. The hero art uses `data-mascot` to show CODI on a tint shape instead of a photo. The hero art has `role="img"` and an `aria-label`.
-- Chat (`section.chat`, C10): a `chat-row` with the CODI image and the `chat-panel`. The message list is `#chatPanel` (a live region). The input is the form `#chatForm` with the field `#chatQ` and a "Send" button.
+- Topics (`codi-topics`): two groups of `codi-opt` buttons, For businesses and For everyone. Each has `data-codi-topic` and opens the floating chat (C10).
 - A fallback line with links to the question form and the chat field.
 - Sticker packs (`section.stickers`, C10): three `card result result-img sticker-card` cards. Each has WhatsApp and Telegram buttons with `data-pack` and `data-app`.
 - The sticker download dialog `#stickerDlg` (C09, C10).
@@ -485,8 +485,7 @@ Uses FAQ item (above) and FAQ topic:
 
 ### Responsive notes
 
-- 1099px: the CODI image beside the chat shrinks to 200px.
-- 767px: the CODI image sits above the chat panel and the speech pointer moves to the top. The input and Send button stack. In the sticker dialog the QR codes hide and the "Open WhatsApp" and "Open Telegram" buttons become the way to add a pack.
+- 767px: the topic groups stack and the chat fills the screen. In the sticker dialog the QR codes hide and the "Open WhatsApp" and "Open Telegram" buttons become the way to add a pack.
 
 ## T10 Error page
 

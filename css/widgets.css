@@ -1,0 +1,117 @@
+/*
+ * IMDA front end: floating widgets on every page.
+ * CODI chat (VICA), Rate this service, and the advisory bar.
+ */
+
+/* ---------- CODI chat (component: UI/CODI chat) ----------
+   Follows the current VICA window: brand header, centred title, rounded body, message box and tools at the bottom. */
+.codi-fab { position: fixed; right: 24px; bottom: 24px; z-index: 90; width: 68px; height: 68px; border-radius: 50%; background: var(--bg-tint); border: 2px solid var(--border-brand); box-shadow: var(--shadow-codi); overflow: hidden; cursor: pointer; transition: transform .15s; }
+.codi-fab:hover { transform: translateY(-2px); }
+.codi-fab:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.codi-fab img { position: absolute; width: 90px; max-width: none; left: 1px; top: 6px; }
+.codi-open .codi-fab { display: none; }
+
+.codi { position: fixed; right: 24px; bottom: 24px; z-index: 140; width: 400px; height: min(660px, calc(100vh - 48px)); height: min(660px, calc(100dvh - 48px)); display: flex; flex-direction: column; padding: 0 4px 4px; background: var(--bg-brand); border-radius: 24px; box-shadow: var(--shadow-pop); animation: pop .2s ease-out; }
+.codi[hidden] { display: none; }
+.codi-bar { flex: none; display: grid; grid-template-columns: 88px 1fr 88px; align-items: center; height: 60px; padding: 0 8px; color: #fff; }
+.codi-bar h2 { grid-column: 2; text-align: center; font-size: 18px; line-height: 24px; font-weight: 600; }
+.codi-tools { display: flex; justify-content: flex-end; }
+.codi-tools button, .codi-foot button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.codi-tools button:hover { background: rgba(255, 255, 255, .16); }
+.codi-tools button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.codi-body { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #f8f4fb; border-radius: 20px; overflow: hidden; }
+.codi-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 24px 20px 16px; }
+.codi-hi { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding-bottom: 4px; }
+.codi-face { position: relative; width: 72px; height: 72px; border-radius: 50%; background: var(--bg-tint); overflow: hidden; }
+.codi-face img { position: absolute; width: 98px; max-width: none; left: 2px; top: 6px; }
+.codi-hi h3 { font-size: 20px; line-height: 28px; font-weight: 600; color: var(--text-heading); }
+.codi-hi p { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.msg { max-width: 88%; align-self: flex-start; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 12px 16px; background: #fff; border-radius: 16px; font-size: 16px; line-height: 24px; animation: pop .2s ease-out; }
+.msg.me { align-self: flex-end; background: var(--bg-brand); color: #fff; }
+.msg .btn { white-space: normal; text-align: center; }
+.codi-opts { display: flex; flex-direction: column; gap: 8px; align-self: stretch; }
+.codi-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 16px; background: #fff; border: 1px solid var(--border-input); border-radius: 12px; font-size: 16px; line-height: 22px; font-weight: 500; text-align: left; color: var(--text-brand); }
+.codi-opt:hover { border-color: var(--border-brand); background: var(--bg-tint); }
+.codi-opt.is-back { border-color: transparent; background: transparent; color: var(--text-secondary); justify-content: flex-start; }
+.typing { flex-direction: row; gap: 4px; padding: 16px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-secondary); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+.codi-form { flex: none; display: flex; align-items: center; margin: 0 16px; padding: 4px 4px 4px 20px; background: #fff; border: 1px solid var(--border-input); border-radius: var(--r-full); }
+.codi-form:focus-within { border-color: var(--border-focus); }
+.codi-form input { flex: 1; min-width: 0; height: 40px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--text-heading); }
+.codi-form button { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-brand); color: #fff; }
+.codi-foot { flex: none; display: flex; align-items: center; padding: 4px 20px 8px 12px; color: var(--text-secondary); }
+.codi-foot button:hover { background: var(--bg-tint); }
+.codi-foot .by { margin-left: auto; font-size: 12px; line-height: 16px; }
+.codi-foot .by b { padding-right: 8px; margin-right: 8px; border-right: 1px solid var(--border-default); font-weight: 700; }
+
+/* Shown in place, for the component library */
+.codi.is-static, .rate.is-static { position: static; transform: none; z-index: auto; max-width: 100%; box-shadow: none; }
+.codi.is-static { height: 560px; border-radius: 24px; }
+
+/* Chat in its own window (ask-codi.html?chat=window) */
+body.codi-window > *:not(.codi):not(.toast) { display: none !important; }
+.codi-window .codi { inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.codi-window .codi-tools button { visibility: hidden; }
+
+/* Ask CODI page: topics that open the chat */
+.codi-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.codi-group { display: flex; flex-direction: column; gap: 16px; padding: 28px; background: var(--bg-tint); border-radius: var(--r-lg); }
+.codi-group .codi-opt { border-color: transparent; }
+.codi-group .codi-opt:hover { border-color: var(--border-brand); background: #fff; }
+
+/* ---------- Rate this service (component: UI/Rate this service) ---------- */
+.rate-tab { position: fixed; right: 0; top: 50%; z-index: 85; transform: translateY(-50%); writing-mode: vertical-rl; padding: 16px 10px; background: var(--bg-brand); color: #fff; border-radius: 8px 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; box-shadow: var(--shadow-card); }
+.rate-tab span { display: block; transform: rotate(180deg); }
+.rate-tab:hover { background: var(--bg-brand-hover); }
+.rate-tab:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.rate-open .rate-tab { visibility: hidden; }
+.rate { position: fixed; right: 16px; top: 50%; z-index: 130; transform: translateY(-50%); width: 380px; max-width: calc(100vw - 32px); padding: 24px; background: #fff; border: 1px solid var(--border-default); border-radius: var(--r-card); box-shadow: var(--shadow-pop); }
+.rate[hidden] { display: none; }
+.rate-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.rate-head h2 { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--text-heading); outline: 0; }
+.rate-head button { flex: none; width: 44px; height: 44px; margin: -10px -12px -10px 0; display: grid; place-items: center; border-radius: 50%; }
+.rate-head button:hover { background: var(--bg-subtle); }
+.rate fieldset { border: 0; margin: 0; padding: 0; }
+.rate-scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.rate-scale label { position: relative; display: grid; place-items: center; height: 48px; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 16px; line-height: 22px; font-weight: 600; cursor: pointer; }
+.rate-scale label:hover { border-color: var(--border-brand); background: var(--bg-tint); }
+.rate-scale input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.rate-scale label:has(input:checked) { background: var(--bg-brand); border-color: var(--bg-brand); color: #fff; }
+.rate-scale label:has(input:focus-visible) { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.rate-ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.rate-more { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 20px; font-size: 14px; line-height: 20px; }
+.rate-more[hidden] { display: none; }
+.rate-more label { font-weight: 600; }
+.rate-more textarea { width: 100%; min-height: 88px; padding: 12px 16px; border: 1px solid var(--border-input); border-radius: 12px; font: inherit; font-size: 16px; line-height: 22px; resize: vertical; }
+.rate-more textarea:focus { outline: 0; border-color: var(--border-focus); }
+.rate-more .btn { margin-top: 8px; }
+.rate-more p { color: var(--text-secondary); }
+.rate-inline { display: none; }
+
+/* ---------- Advisory bar (component: UI/Advisory) ---------- */
+.advisory { background: var(--bg-tint); }
+.advisory[hidden] { display: none; }
+.advisory .wrap { display: flex; align-items: flex-start; gap: 12px; padding-top: 12px; padding-bottom: 12px; font-size: 14px; line-height: 20px; }
+.advisory .ic { flex: none; color: var(--text-brand); }
+.advisory p { flex: 1; }
+.advisory a { color: var(--text-brand); font-weight: 600; }
+.advisory button { flex: none; width: 44px; height: 44px; margin: -12px -12px -12px 0; display: grid; place-items: center; border-radius: 50%; }
+.advisory button .ic { color: var(--text-primary); }
+
+/* ---------- Larger text (pages made for seniors and the people who help them) ---------- */
+.larger-note { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--bg-tint); border-radius: var(--r-card); font-size: var(--fs-large); line-height: var(--lh-large); }
+.larger-note .ic { flex: none; color: var(--text-brand); }
+
+@media (max-width: 767px) {
+  .codi-fab { right: 16px; bottom: 16px; width: 60px; height: 60px; }
+  .codi-fab img { width: 80px; left: 0; top: 6px; }
+  .codi { inset: 0; width: 100%; height: 100%; border-radius: 0; }
+  .codi-topics { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .codi-group { padding: 20px; }
+  .rate-tab { display: none; }
+  .rate { left: 16px; right: 16px; width: auto; top: auto; bottom: 16px; transform: none; }
+  .rate-inline { display: block; padding: 0 var(--gutter) 40px; }
+  .rate-inline .btn { width: 100%; }
+}
