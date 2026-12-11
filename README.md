@@ -112,7 +112,7 @@ Links to pages that are not part of this build use `href="#todo"`. Clicking one 
 
 ### Cache-busting query
 
-Every style sheet and script is linked with a version query, for example `css/site.css?v=39`. The number is raised whenever the files change so browsers fetch the new copy. The current version is `v=39`. In production, replace this with hashed file names from the vendor's asset pipeline.
+Every style sheet and script is linked with a version query, for example `css/site.css?v=40`. The number is raised whenever the files change so browsers fetch the new copy. The current version is `v=40`. In production, replace this with hashed file names from the vendor's asset pipeline.
 
 ### Page settings on the body tag
 

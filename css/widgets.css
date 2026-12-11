@@ -66,7 +66,7 @@ body.codi-window > *:not(.codi):not(.toast) { display: none !important; }
 .rate-tab span { display: block; transform: rotate(180deg); }
 .rate-tab:hover { background: var(--bg-brand-hover); }
 .rate-tab:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
-.rate-open .rate-tab { visibility: hidden; }
+.rate-open .rate-tab, .codi-open .rate-tab { visibility: hidden; }
 .rate { position: fixed; right: 16px; top: 50%; z-index: 130; transform: translateY(-50%); width: 380px; max-width: calc(100vw - 32px); padding: 24px; background: #fff; border: 1px solid var(--border-default); border-radius: var(--r-card); box-shadow: var(--shadow-pop); }
 .rate[hidden] { display: none; }
 .rate-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
